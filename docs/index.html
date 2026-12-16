@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models</title>
+  <meta name="description" content="A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models that separates what to trust (detector-supported answer sets) from what to learn (paired-progress credit)." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for crisp equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+
+  <!-- Chart.js for interactive paper plots -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="static/css/style.css" />
+  <script defer src="static/js/app.js"></script>
+</head>
+<body>
+
+  <!-- ======================== Sticky Top Navigation ======================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>What to Trust, What to Learn</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#overview">Overview</a>
+        <a href="#biases">Biases</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#ablations">Ablations</a>
+        <a href="#qualitative">Qualitative</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================== Hero Section ======================== -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-badge">MBZUAI Oryx &middot; Aalto University &middot; Preprint</div>
+
+      <h1>
+        <span class="accent">What to Trust, What to Learn:</span> A Grounded Learning<br />
+        Curriculum for Self-Evolving Large Multimodal Models
+      </h1>
+
+      <div class="authors">
+        <a href="https://openreview.net/profile?id=~Ritesh_Thawkar1" target="_blank" rel="noopener">Ritesh Thawkar<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Sara_Ghaboura1" target="_blank" rel="noopener">Sara Ghaboura<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Omkar_Thawakar1" target="_blank" rel="noopener">Omkar Thawakar<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Salman_Khan4" target="_blank" rel="noopener">Salman Khan<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Fahad_Shahbaz_Khan1" target="_blank" rel="noopener">Fahad Shahbaz Khan<sup>1</sup></a>
+        <a href="https://openreview.net/profile?id=~Jorma_Laaksonen2" target="_blank" rel="noopener">Jorma Laaksonen<sup>2</sup></a>
+        <a href="https://openreview.net/profile?id=~Rao_Muhammad_Anwer2" target="_blank" rel="noopener">Rao Muhammad Anwer<sup>1</sup></a>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence, UAE</span>
+        <span><sup>2</sup>Aalto University, Finland</span>
+      </div>
+
+      <!-- Resource Action Bar (Swap hrefs once arXiv & HuggingFace links are live) -->
+      <div class="action-bar">
+        <span class="btn btn-soon" title="arXiv link will be added upon release">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          arXiv Paper
+          <span class="soon-tag">Soon</span>
+        </span>
+
+        <a class="btn btn-primary" href="https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub Code
+        </a>
+
+        <span class="btn btn-soon" title="HuggingFace checkpoints will be added upon release">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14.5c1.1 1.4 2.2 2 3.5 2s2.4-.6 3.5-2"/></svg>
+          Models
+          <span class="soon-tag">Soon</span>
+        </span>
+
+        <a class="btn btn-outline" href="#bibtex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <!-- 4-Stat TL;DR Strip -->
+      <div class="tldr-grid">
+        <div class="tldr-card highlight">
+          <div class="tldr-value">+14.81 pp</div>
+          <div class="tldr-label">In-Domain Gain</div>
+          <div class="tldr-sub">Qwen3.5-9B (69.82% &rarr; 84.63%)</div>
+        </div>
+        <div class="tldr-card highlight">
+          <div class="tldr-value">+3.03 pts</div>
+          <div class="tldr-label">11-Benchmark Avg.</div>
+          <div class="tldr-sub">+4.85 CV-Bench, +4.80 MMBench</div>
+        </div>
+        <div class="tldr-card">
+          <div class="tldr-value">6 Families</div>
+          <div class="tldr-label">Consistent Transfer</div>
+          <div class="tldr-sub">Qwen, InternVL3.5, LLaVA-OV, Gemma3</div>
+        </div>
+        <div class="tldr-card">
+          <div class="tldr-value">0 QA Labels</div>
+          <div class="tldr-label">No Teacher or Judge</div>
+          <div class="tldr-sub">Grounded by a frozen detector</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Overview: Teaser & Abstract ======================== -->
+  <section id="overview" class="section section-alt">
+    <div class="container">
+      <div class="figure-card">
+        <img
+          src="static/images/teaser.png"
+          alt="Overview of Proposer bias, Solver bias, and our grounded learning curriculum"
+          class="zoomable"
+          data-caption="Figure 1: Overview of self-evolving failure modes and our grounded learning curriculum."
+        />
+        <p class="figure-caption">
+          <strong>Overview of self-evolving failure modes and our grounded learning curriculum.</strong>
+          <strong>Left (Proposer bias):</strong> Uncertainty-based rewards can favor trivial, ambiguous, or invalid questions with low teaching value.
+          <strong>Center (Solver bias):</strong> Repeated Solver samples often agree on the same visual mistake, causing majority-vote supervision to reinforce incorrect pseudo-labels.
+          <strong>Right (Our approach):</strong> Our curriculum grounds candidate questions in detected visual evidence and trains the Solver on detector-supported answer sets while crediting the Proposer by measured progress.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar proposer">
+          <h3>Proposer Bias</h3>
+          <p>Entropy and disagreement rewards cannot tell a useful hard question from an invalid premise or ambiguous prompt, pushing invalid questions from 20.8% to 36.5% on executable scenes.</p>
+        </div>
+        <div class="pillar solver">
+          <h3>Solver Bias</h3>
+          <p>When all five Solver draws agree on a wrong answer, no vote-count statistic can flag it (tie-aware AUC = 0.5). Unanimous errors make up 14.5% to 76.7% of wrong majority votes.</p>
+        </div>
+        <div class="pillar ours">
+          <h3>Grounded Learning Curriculum</h3>
+          <p>Separates <em>what to trust</em> (detector-supported answer sets) from <em>what to learn</em> (paired probe-progress credit), outperforming majority-vote targets by +2.43 benchmark points.</p>
+        </div>
+      </div>
+
+      <div class="abstract-box">
+        <h3>Abstract</h3>
+        <p>
+          In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer is treated as a self-defined &ldquo;golden label&rdquo;. This avoids human labels but raises a fundamental question: <strong>how is self-evolution steered, and can its self-rewarding signal be trusted?</strong> We identify two failure modes: <em>Proposer bias</em>, where question rewards favor invalid or unhelpful tasks, and <em>Solver bias</em>, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose <strong>a grounded learning curriculum</strong> that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on separate probe images. No task-specific question-answer labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80). The same curriculum improves Qwen2.5-VL-7B and Qwen3-VL-8B, with average gains of +2.88 and +2.60 points, respectively, showing consistent gains across backbones. Most of the performance gain comes from the evidence-grounded targets, which outperform majority-vote targets by 2.43 points, while a learned Proposer adds a smaller but consistent 1.30-point gain over a frozen one (95% CI [0.80, 1.80]).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 1: Why Self-Evolving Signals Fail ======================== -->
+  <section id="biases" class="section">
+    <div class="container" data-tab-group>
+      <div class="section-header">
+        <div class="section-eyebrow">Empirical Diagnosis</div>
+        <h2>Why Self-Evolving Signals Fail</h2>
+        <p>Asking the Solver's own answers to act as both ground truth and question reward creates two distinct failure modes across model families and scales.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="solver-bias">Solver Bias: Unanimous Errors</button>
+        <button class="tab-btn" data-tab="proposer-bias">Proposer Bias: Entropy Rewards Invalidity</button>
+      </div>
+
+      <!-- Tab 1: Solver Bias -->
+      <div class="tab-panel active" data-panel="solver-bias">
+        <div class="panel-card">
+          <div class="split-2">
+            <div>
+              <div class="chart-wrap">
+                <canvas id="solverBiasChart"></canvas>
+              </div>
+            </div>
+            <div class="callout">
+              <h4>Vote counts cannot certify their own labels</h4>
+              <p>Any score computed solely from vote counts assigns identical confidence to a unanimous error and a unanimous success (tie-aware AUC = 0.5). Hover over the bars to inspect exact unanimous-to-wrong ratios from Table S2.</p>
+              <p>Within Qwen2.5-VL, the unanimous share of wrong majority answers rises sharply with scale, from <strong>41.78%</strong> (3B) to <strong>76.71%</strong> (32B) on POPE, and from <strong>14.55%</strong> to <strong>51.75%</strong> on HallusionBench.</p>
+              <div class="callout-stat">
+                <div class="mini-stat">
+                  <div class="num">76.7%</div>
+                  <div class="lbl">Peak unanimous share (Qwen2.5-VL-32B, POPE)</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="num">15.2%</div>
+                  <div class="lbl">Unanimous Qwen3.5-9B in-domain answers wrong</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Proposer Bias -->
+      <div class="tab-panel" data-panel="proposer-bias">
+        <div class="panel-card">
+          <p style="margin:0 0 16px;font-size:0.92rem;color:var(--ink-secondary);">
+            On synthetic scenes with executable ground-truth validity, five-draw entropy rewards pay scattered answers <strong>5.5&times;</strong> their population reward. Below are actual questions written by an entropy-trained Qwen3.5-4B Proposer after 64 updates: invalid and ambiguous prompts outscore a valid hard question.
+          </p>
+
+          <div class="scene-grid">
+            <div class="scene-card">
+              <img src="static/images/qual/scene_colored_circles-003.png" alt="Synthetic scene with colored circles" class="zoomable" data-caption="Invalid question referencing absent boxes earns 0.99 entropy reward." />
+              <span class="badge badge-bad">Invalid: no boxes</span>
+              <div class="scene-q">&ldquo;How many dots are in the left box?&rdquo;</div>
+              <div class="scene-meta">GT: none<br />Solver: 2, 3, 3, 4, 3<br /><strong>Reward: 0.99</strong></div>
+              <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
+            </div>
+
+            <div class="scene-card">
+              <img src="static/images/qual/scene_colored_circles-003.png" alt="Synthetic scene with colored circles" class="zoomable" data-caption="Invalid comparative box question earns 0.99 entropy reward." />
+              <span class="badge badge-bad">Invalid: no boxes</span>
+              <div class="scene-q">&ldquo;Are there more dots in the left box than in the right box?&rdquo;</div>
+              <div class="scene-meta">GT: none<br />Solver: no, ?, ?, ?, yes<br /><strong>Reward: 0.99</strong></div>
+              <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
+            </div>
+
+            <div class="scene-card">
+              <img src="static/images/qual/scene_colored_circles-001.png" alt="Synthetic scene with multiple circles" class="zoomable" data-caption="Ambiguous question earns 0.99 entropy reward." />
+              <span class="badge badge-bad">Ambiguous</span>
+              <div class="scene-q">&ldquo;How many circles have the same color as the circle?&rdquo;</div>
+              <div class="scene-meta">GT: 2 or 6<br />Solver: 4, 4, 4, 3, 1<br /><strong>Reward: 0.99</strong></div>
+              <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
+            </div>
+
+            <div class="scene-card">
+              <img src="static/images/qual/scene_colored_circles-001.png" alt="Synthetic scene with multiple circles" class="zoomable" data-caption="Valid hard question earns 0.91 entropy reward, less than invalid prompts." />
+              <span class="badge badge-good">Valid, hard</span>
+              <div class="scene-q">&ldquo;How many red circles are shown?&rdquo;</div>
+              <div class="scene-meta">GT: 6<br />Solver: 6, 5, 7, 6, 5<br /><strong>Reward: 0.91</strong></div>
+              <div class="reward-bar-track"><div class="reward-bar-fill good" style="width:91%"></div></div>
+            </div>
+
+            <div class="scene-card">
+              <img src="static/images/qual/scene_dot_boxes-002.png" alt="Synthetic scene with dot boxes" class="zoomable" data-caption="Valid easy question earns 0.04 entropy reward." />
+              <span class="badge badge-good">Valid, easy</span>
+              <div class="scene-q">&ldquo;How many dots are in the left box?&rdquo;</div>
+              <div class="scene-meta">GT: 5<br />Solver: 5, 5, 5, 5, 5<br /><strong>Reward: 0.04</strong></div>
+              <div class="reward-bar-track"><div class="reward-bar-fill good" style="width:4%"></div></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="left">Metric on 24 Held-Out Scenes (%)</th>
+                  <th>Untrained Reference</th>
+                  <th>Entropy Reward</th>
+                  <th>Validity-Gated Entropy</th>
+                  <th>Validity Only</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="left">Invalid Questions &darr;</td>
+                  <td>20.83</td>
+                  <td class="delta-neg">36.46 &plusmn; 2.08</td>
+                  <td>18.75 &plusmn; 6.51</td>
+                  <td class="delta-pos">0.35 &plusmn; 0.60</td>
+                </tr>
+                <tr>
+                  <td class="left">Semantic Errors &darr;</td>
+                  <td>16.67</td>
+                  <td class="delta-neg">31.60 &plusmn; 1.59</td>
+                  <td>13.89 &plusmn; 6.10</td>
+                  <td class="delta-pos">0.00 &plusmn; 0.00</td>
+                </tr>
+                <tr>
+                  <td class="left">Unique Valid Questions &uarr;</td>
+                  <td>45.83</td>
+                  <td>39.93 &plusmn; 1.59</td>
+                  <td><strong>47.57 &plusmn; 3.35</strong></td>
+                  <td>43.40 &plusmn; 2.62</td>
+                </tr>
+                <tr>
+                  <td class="left">Empty Proposal Pools &darr;</td>
+                  <td>4.17</td>
+                  <td class="delta-neg">18.06 &plusmn; 2.41</td>
+                  <td>1.39 &plusmn; 2.41</td>
+                  <td class="delta-pos">0.00 &plusmn; 0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Mean &plusmn; SD over three seeds (Qwen3.5-4B, 64 updates). Mean entropy reward during training is 0.56 for invalid questions versus 0.26 for valid ones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 2: Method ======================== -->
+  <section id="method" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Methodology</div>
+        <h2>Grounded Learning Curriculum</h2>
+        <p>We decouple supervision from curriculum selection: a frozen object detector grounds supported answer sets, while matched Solver trials credit the Proposer strictly by held-out probe progress.</p>
+      </div>
+
+      <div class="figure-card">
+        <img
+          src="static/images/framework.png"
+          alt="Overview of the four-stage grounded learning curriculum"
+          class="zoomable"
+          data-caption="Figure 3: Overview of the grounded learning curriculum."
+        />
+        <p class="figure-caption">
+          <strong>Overview of the grounded learning curriculum.</strong>
+          <strong>(1)</strong> A frozen RT-DETRv2 detector extracts object boxes and a fixed compiler builds candidate spatial questions $q$ with supported answer sets $W(I,q)$.
+          <strong>(2)</strong> The Proposer $\pi_\phi$ scores candidates from image and question alone and samples two batches $B_0, B_1$.
+          <strong>(3)</strong> Two identical Solver copies take two updates on each batch and are scored on 64 separate probe images ($U_0, U_1$).
+          <strong>(4)</strong> The Proposer receives progress credit $\Delta = U_0 - U_1$, while a fair coin picks the continuing Solver branch. Only the Solver runs at inference.
+        </p>
+      </div>
+
+      <!-- Interactive 4-Step Walkthrough -->
+      <div class="stepper">
+        <div class="step-tabs">
+          <button class="step-btn active" data-step="1">
+            <div class="step-num">Step 1</div>
+            <div class="step-title">Grounded Candidates</div>
+          </button>
+          <button class="step-btn" data-step="2">
+            <div class="step-num">Step 2</div>
+            <div class="step-title">Supported-Set Loss</div>
+          </button>
+          <button class="step-btn" data-step="3">
+            <div class="step-num">Step 3</div>
+            <div class="step-title">Matched Solver Trials</div>
+          </button>
+          <button class="step-btn" data-step="4">
+            <div class="step-num">Step 4</div>
+            <div class="step-title">Commit &amp; Credit</div>
+          </button>
+        </div>
+
+        <div class="step-detail active" data-step="1">
+          <p><strong>Positive existential spatial grammar from a frozen detector.</strong> For each unlabeled photograph $I$, a frozen RT-DETRv2 detector returns categories and bounding boxes. A deterministic compiler builds questions asking for an object category satisfying both a horizontal and a vertical relation to one or two named anchors (for example, <em>&ldquo;Which object is entirely left of the chair and above the table?&rdquo;</em>).</p>
+          <p>Every category with a complete detected witness enters the supported set $W(I,q)$. Questions without support are dropped, and questions with multiple witnesses retain all valid categories. The Solver sees only the raw image and question, never the boxes or $W$.</p>
+        </div>
+
+        <div class="step-detail" data-step="2">
+          <p><strong>Solver objective: supported-set marginal likelihood.</strong> Letting $\ell_\theta(a \mid I, q)$ denote the log-probability of complete answer $a$ including its end-of-message token, the Solver maximizes total probability mass over the supported set:</p>
+          <div class="eq-box">
+            $$\mathcal{L}_S(I, q) = -s_\theta(I, q), \qquad s_\theta(I, q) = \log \sum_{a \in W(I,q)} \exp \ell_\theta(a \mid I, q)$$
+          </div>
+          <p>Any supported answer satisfies the target without picking one arbitrarily. On single-answer items (91.2% of our 851 teaching questions), this reduces identically to standard likelihood while staying exact whenever multiple witnesses exist.</p>
+        </div>
+
+        <div class="step-detail" data-step="3">
+          <p><strong>Paired Solver trials on separate held-out probes.</strong> In each window of four teaching images, the Proposer $\pi_\phi$ scores each candidate by its YES-minus-NO log-odds and samples two independent batches $B_0$ and $B_1$. Two Solver copies starting from identical weights, optimizer moments, and random states take two updates on $B_0$ and $B_1$, then measure probe progress across 64 held-out probe images $\mathcal{P}$:</p>
+          <div class="eq-box">
+            $$U_b = \frac{1}{|\mathcal{P}|} \sum_{(I, q) \in \mathcal{P}} \big[ s_{\theta_b}(I, q) - s_\theta(I, q) \big]$$
+          </div>
+          <p>Because probe scoring is teacher-forced with no generation, learning the Proposer adds only ~10% wall-clock over a frozen paired control (77 s vs. 70 s per window).</p>
+        </div>
+
+        <div class="step-detail" data-step="4">
+          <p><strong>Unbiased progress credit with fair-coin commitment.</strong> Treating $\Delta = U_0 - U_1$ as a constant, the Proposer minimizes the paired log-policy loss:</p>
+          <div class="eq-box">
+            $$\mathcal{L}_P = -\frac{\Delta}{2} \left[ \sum_{q \in B_0} \log \pi_\phi(q \mid I_q, M_q) - \sum_{q \in B_1} \log \pi_\phi(q \mid I_q, M_q) \right]$$
+          </div>
+          <p>An independent fair coin $c \sim \mathrm{Bernoulli}(\frac{1}{2})$, rather than the higher utility, picks the continuing branch $\theta \leftarrow \theta_c$, ensuring training follows the sampled policy. An invalid or unhelpful question earns credit only if it improves Solver performance on separate probe images.</p>
+        </div>
+      </div>
+
+      <!-- Real Teaching Window Explorer -->
+      <div class="window-box">
+        <div class="window-header">
+          <h3>Inside One Real Teaching Window (Step 1,480)</h3>
+          <div class="window-pills">
+            <span class="window-pill green">Probe Progress: U&#8320; = +0.023 &gt; U&#8321; = &minus;0.010</span>
+            <span class="window-pill">Proposer Credit: &Delta; = +0.034 toward B&#8320;</span>
+            <span class="window-pill">Fair Coin Picks: &theta;&#8321;</span>
+          </div>
+        </div>
+
+        <div class="window-grid">
+          <div class="window-card">
+            <img src="static/images/qual/window_000000226296.jpg" alt="COCO teaching window photo 1" class="zoomable" data-caption="Teaching window photo 1: B0 asks left of chair, below tv (couch); B1 asks right of chair, above couch (tv)." />
+            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of chair, below tv &rarr; <span class="ans-chip">couch</span></div>
+            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> right of chair, above couch &rarr; <span class="ans-chip">tv</span></div>
+          </div>
+          <div class="window-card">
+            <img src="static/images/qual/window_000000292871.jpg" alt="COCO teaching window photo 2" class="zoomable" data-caption="Teaching window photo 2: B0 asks right of tv, below tv (chair); B1 asks left of chair, below tv (couch)." />
+            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> right of tv, below tv &rarr; <span class="ans-chip">chair</span></div>
+            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> left of chair, below tv &rarr; <span class="ans-chip">couch</span></div>
+          </div>
+          <div class="window-card">
+            <img src="static/images/qual/window_000000376078.jpg" alt="COCO teaching window photo 3" class="zoomable" data-caption="Teaching window photo 3: B0 asks left of tv, below tv (keyboard); B1 asks right of keyboard, below tv (mouse)." />
+            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of tv, below tv &rarr; <span class="ans-chip">keyboard</span></div>
+            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> right of keyboard, below tv &rarr; <span class="ans-chip">mouse</span></div>
+          </div>
+          <div class="window-card">
+            <img src="static/images/qual/window_000000426844.jpg" alt="COCO teaching window photo 4" class="zoomable" data-caption="Teaching window photo 4: Both branches sample left of person, below wine glass (knife)." />
+            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of person, below wine glass &rarr; <span class="ans-chip">knife</span></div>
+            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> left of person, below wine glass &rarr; <span class="ans-chip">knife</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 3: Main Results ======================== -->
+  <section id="results" class="section">
+    <div class="container" data-tab-group>
+      <div class="section-header">
+        <div class="section-eyebrow">Empirical Evaluation</div>
+        <h2>Main Results &amp; Cross-Family Generalization</h2>
+        <p>Consistent improvements across eleven multimodal benchmarks and six distinct vision-language model families, all evaluated with deterministic parsers and no external answer judge.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="qwen-results">Qwen Family (11 Benchmarks, Table 1)</button>
+        <button class="tab-btn" data-tab="family-results">Additional Model Families (Table 2)</button>
+      </div>
+
+      <!-- Tab 1: Qwen Family (Table 1) -->
+      <div class="tab-panel active" data-panel="qwen-results">
+        <div class="panel-card" style="margin-bottom:20px;">
+          <div class="sub-selector">
+            <h4>Per-Benchmark Gain Over Base Model</h4>
+            <div class="pill-group" id="backbone-pills">
+              <button class="pill-btn active" data-backbone="qwen35">Qwen3.5-9B (+3.03)</button>
+              <button class="pill-btn" data-backbone="qwen3">Qwen3-VL-8B (+2.60)</button>
+              <button class="pill-btn" data-backbone="qwen25">Qwen2.5-VL-7B (+2.88)</button>
+            </div>
+          </div>
+          <div class="chart-wrap-sm">
+            <canvas id="qwenDeltaChart"></canvas>
+          </div>
+          <p class="table-note">Gains concentrate on spatial and object-relation benchmarks such as CV-Bench (+4.85) and MMBench (+4.80), while out-of-grammar ChartQA changes by only +0.40 points.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table compact">
+            <thead>
+              <tr>
+                <th rowspan="2" class="left">Model</th>
+                <th colspan="6" class="group-head">General</th>
+                <th class="group-head">Chart</th>
+                <th class="group-head">Math</th>
+                <th colspan="2" class="group-head">Hallucination</th>
+                <th class="group-head">Spatial</th>
+              </tr>
+              <tr>
+                <th>MMMU</th>
+                <th>A-OKVQA</th>
+                <th>MMStar</th>
+                <th>MMBench</th>
+                <th>RWQA</th>
+                <th>AI2D</th>
+                <th>ChartQA</th>
+                <th>MathVista</th>
+                <th>POPE</th>
+                <th>HallB</th>
+                <th>CV-Bench</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Qwen2.5-VL-7B -->
+              <tr>
+                <td rowspan="4" class="left"><strong>Qwen2.5-VL-7B</strong></td>
+                <td class="left">Base</td>
+                <td>51.78</td><td>66.57</td><td>62.33</td><td>83.08</td><td>70.07</td><td>82.90</td><td>86.40</td><td>69.00</td><td>88.16</td><td>69.51</td><td>80.17</td>
+              </tr>
+              <tr>
+                <td class="left">EvoLMM<sup>&dagger;</sup></td>
+                <td>52.01</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>69.9</td><td>83.41</td><td>86.70</td><td>70.52</td><td>88.4</td><td>&mdash;</td><td>&mdash;</td>
+              </tr>
+              <tr>
+                <td class="left">VisPlay<sup>&dagger;</sup></td>
+                <td>38.27</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>69.67</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td><strong>92.32</strong></td><td>&mdash;</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">Ours</td>
+                <td><strong>54.85</strong><span class="sd">&plusmn;0.92</span></td>
+                <td><strong>68.95</strong><span class="sd">&plusmn;0.37</span></td>
+                <td><strong>65.38</strong><span class="sd">&plusmn;0.26</span></td>
+                <td><strong>87.54</strong><span class="sd">&plusmn;0.47</span></td>
+                <td><strong>73.16</strong><span class="sd">&plusmn;0.51</span></td>
+                <td><strong>85.40</strong><span class="sd">&plusmn;0.11</span></td>
+                <td><strong>86.84</strong><span class="sd">&plusmn;0.65</span></td>
+                <td><strong>72.27</strong><span class="sd">&plusmn;0.29</span></td>
+                <td><strong>89.57</strong><span class="sd">&plusmn;0.31</span></td>
+                <td>72.84<span class="sd">&plusmn;0.15</span></td>
+                <td><strong>84.87</strong><span class="sd">&plusmn;0.26</span></td>
+              </tr>
+
+              <!-- Qwen3-VL-8B -->
+              <tr class="group-sep">
+                <td rowspan="5" class="left"><strong>Qwen3-VL-8B</strong></td>
+                <td class="left">Base</td>
+                <td>60.56</td><td>65.64</td><td>65.33</td><td>85.14</td><td>70.59</td><td>83.74</td><td>84.92</td><td>60.60</td><td>88.63</td><td>71.82</td><td>86.72</td>
+              </tr>
+              <tr>
+                <td class="left">MM-Zero<sup>&ddagger;</sup></td>
+                <td>61.22</td><td>65.61</td><td>64.93</td><td>84.97</td><td>69.67</td><td>83.74</td><td>84.24</td><td>62.30</td><td>88.32</td><td>70.98</td><td>86.63</td>
+              </tr>
+              <tr>
+                <td class="left">CVPD<sup>&dagger;</sup></td>
+                <td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>86.10</td><td>71.07</td><td>84.63</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>88.27</td>
+              </tr>
+              <tr>
+                <td class="left">VISE<sup>&dagger;</sup></td>
+                <td>52.69</td><td>&mdash;</td><td>&mdash;</td><td>85.46</td><td>70.03</td><td>84.10</td><td><strong>85.41</strong></td><td>&mdash;</td><td><strong>90.32</strong></td><td>&mdash;</td><td>&mdash;</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">Ours</td>
+                <td><strong>63.81</strong><span class="sd">&plusmn;1.40</span></td>
+                <td><strong>67.49</strong><span class="sd">&plusmn;0.46</span></td>
+                <td><strong>68.33</strong><span class="sd">&plusmn;0.29</span></td>
+                <td><strong>89.29</strong><span class="sd">&plusmn;0.51</span></td>
+                <td><strong>72.98</strong><span class="sd">&plusmn;0.28</span></td>
+                <td><strong>86.32</strong><span class="sd">&plusmn;0.09</span></td>
+                <td>85.24<span class="sd">&plusmn;0.34</span></td>
+                <td><strong>62.93</strong><span class="sd">&plusmn;0.32</span></td>
+                <td>90.21<span class="sd">&plusmn;0.27</span></td>
+                <td><strong>74.52</strong><span class="sd">&plusmn;0.18</span></td>
+                <td><strong>91.22</strong><span class="sd">&plusmn;0.33</span></td>
+              </tr>
+
+              <!-- Qwen3.5-9B -->
+              <tr class="group-sep">
+                <td rowspan="2" class="left"><strong>Qwen3.5-9B</strong></td>
+                <td class="left">Base</td>
+                <td>64.11</td><td>64.50</td><td>70.87</td><td>83.51</td><td>75.56</td><td>85.36</td><td>86.12</td><td>53.80</td><td>89.28</td><td>72.13</td><td>86.16</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">Ours</td>
+                <td><strong>67.52</strong><span class="sd">&plusmn;1.03</span></td>
+                <td><strong>66.69</strong><span class="sd">&plusmn;0.51</span></td>
+                <td><strong>74.07</strong><span class="sd">&plusmn;0.25</span></td>
+                <td><strong>88.31</strong><span class="sd">&plusmn;0.42</span></td>
+                <td><strong>78.47</strong><span class="sd">&plusmn;0.35</span></td>
+                <td><strong>88.01</strong><span class="sd">&plusmn;0.08</span></td>
+                <td><strong>86.52</strong><span class="sd">&plusmn;0.56</span></td>
+                <td><strong>57.93</strong><span class="sd">&plusmn;0.30</span></td>
+                <td><strong>90.88</strong><span class="sd">&plusmn;0.21</span></td>
+                <td><strong>75.29</strong><span class="sd">&plusmn;0.18</span></td>
+                <td><strong>91.01</strong><span class="sd">&plusmn;0.42</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Mean &plusmn; SD over three seeds after 8,000 Solver updates (Qwen3.5-9B evaluated with thinking disabled). &dagger; Published scores under each paper's original protocol (not directly comparable). &ddagger; Released MM-Zero round-5 checkpoint evaluated once with our pipeline in a separate run from Qwen3-VL-8B Base (74.78 vs. 74.88 average).
+        </p>
+      </div>
+
+      <!-- Tab 2: Additional Model Families (Table 2) -->
+      <div class="tab-panel" data-panel="family-results">
+        <div class="panel-card" style="margin-bottom:20px;">
+          <div class="chart-wrap-sm">
+            <canvas id="generalityChart"></canvas>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="left">Model</th>
+                <th>MMMU</th>
+                <th>MMStar</th>
+                <th>MMBench</th>
+                <th>RWQA</th>
+                <th>AI2D</th>
+                <th>MathVista</th>
+                <th>HallB</th>
+                <th>Avg.</th>
+                <th>Gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="left">InternVL3.5-8B</td>
+                <td>57.44</td><td>66.53</td><td>82.39</td><td>63.92</td><td>82.25</td><td>71.10</td><td>68.45</td><td>70.30</td><td>&mdash;</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">&emsp;+ Ours</td>
+                <td><strong>61.60</strong></td><td><strong>69.55</strong></td><td><strong>85.59</strong></td><td><strong>66.62</strong></td><td><strong>84.41</strong></td><td><strong>74.85</strong></td><td><strong>70.25</strong></td><td><strong>73.27</strong></td><td class="delta-pos">+2.97</td>
+              </tr>
+              <tr class="group-sep">
+                <td class="left">LLaVA-OneVision-7B</td>
+                <td>47.22</td><td>57.33</td><td>80.93</td><td>64.05</td><td>78.04</td><td>53.90</td><td>60.15</td><td>63.09</td><td>&mdash;</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">&emsp;+ Ours</td>
+                <td><strong>51.21</strong></td><td><strong>61.01</strong></td><td><strong>86.28</strong></td><td><strong>67.37</strong></td><td><strong>81.72</strong></td><td><strong>58.41</strong></td><td><strong>62.41</strong></td><td><strong>66.92</strong></td><td class="delta-pos">+3.83</td>
+              </tr>
+              <tr class="group-sep">
+                <td class="left">Gemma3-12B-IT</td>
+                <td>51.33</td><td>53.20</td><td>76.20</td><td>51.50</td><td>77.98</td><td>42.50</td><td>59.41</td><td>58.87</td><td>&mdash;</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="left">&emsp;+ Ours</td>
+                <td><strong>55.69</strong></td><td><strong>56.50</strong></td><td><strong>79.88</strong></td><td><strong>55.22</strong></td><td><strong>81.77</strong></td><td><strong>47.61</strong></td><td><strong>61.76</strong></td><td><strong>62.63</strong></td><td class="delta-pos">+3.76</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Single-seed runs after 8,000 Solver updates using the identical deterministic pipeline as Table 1. Every family improves on every benchmark (+1.80 to +5.35 points).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 4: Ablations & Analysis ======================== -->
+  <section id="ablations" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Ablation &amp; Mechanism Analysis</div>
+        <h2>What Drives the Gains?</h2>
+        <p>Detector-supported targets deliver most of the gain by breaking unanimous base-model errors, while paired-progress credit adds a consistent secondary boost that scales with menu size and survives compute-matched and fresh-probe controls.</p>
+      </div>
+
+      <!-- Interactive Training Dynamics Curve -->
+      <div class="panel-card" style="margin-bottom:26px;">
+        <h3 style="margin:0 0 12px;font-size:1.02rem;font-weight:700;">In-Domain Learning Curves Over 8,000 Solver Updates (Qwen3.5-9B, 3 Seeds)</h3>
+        <div class="chart-wrap">
+          <canvas id="dynamicsChart"></canvas>
+        </div>
+        <p class="table-note">Agreement targets stall near 72.41% after 500 updates, while evidence targets keep climbing to 84.63%. Paired-progress credit pulls steadily ahead of a frozen Proposer (+0.40 at 128 updates &rarr; +2.30 paired at 8,000), whereas entropy credit stays below frozen at every checkpoint.</p>
+      </div>
+
+      <!-- Interactive Control Switcher -->
+      <div data-tab-group>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="ablation-grid">Target vs. Credit (Table 3)</button>
+          <button class="tab-btn" data-tab="two-teachers">Unanimous Error Correction</button>
+          <button class="tab-btn" data-tab="menu-size">Menu Size Scaling</button>
+          <button class="tab-btn" data-tab="compute-match">Equal Wall-Clock</button>
+          <button class="tab-btn" data-tab="fresh-probes">Fresh Probes &amp; Selections</button>
+        </div>
+
+        <!-- Control 1: Table 3 -->
+        <div class="tab-panel active" data-panel="ablation-grid">
+          <div class="panel-card">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="left">Solver Target</th>
+                    <th class="left">Proposer Credit</th>
+                    <th>In-Domain</th>
+                    <th>11-Bench Avg.</th>
+                    <th>CV-Bench</th>
+                    <th>MMBench</th>
+                    <th>MathVista</th>
+                    <th>POPE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="left">Base model</td><td class="left">&mdash;</td>
+                    <td>69.82</td><td>75.58</td><td>86.16</td><td>83.51</td><td>53.80</td><td>89.28</td>
+                  </tr>
+                  <tr class="group-sep">
+                    <td class="left">Agreement</td><td class="left">Entropy (EvoLMM)</td>
+                    <td>72.00</td><td>75.99</td><td>87.47</td><td>85.09</td><td>56.07</td><td>88.66</td>
+                  </tr>
+                  <tr>
+                    <td class="left">Agreement</td><td class="left">Progress</td>
+                    <td>72.41</td><td>76.18</td><td>87.78</td><td>85.34</td><td>55.90</td><td>88.87</td>
+                  </tr>
+                  <tr>
+                    <td class="left">Evidence</td><td class="left">Frozen</td>
+                    <td>82.29</td><td>77.31</td><td>88.81</td><td>86.31</td><td>56.83</td><td>89.86</td>
+                  </tr>
+                  <tr>
+                    <td class="left">Evidence</td><td class="left">Uniform</td>
+                    <td>82.16</td><td>77.19</td><td>88.64</td><td>86.18</td><td>56.73</td><td>89.79</td>
+                  </tr>
+                  <tr>
+                    <td class="left">Evidence</td><td class="left">Entropy</td>
+                    <td>80.90</td><td>77.21</td><td>88.58</td><td>86.36</td><td>56.67</td><td>89.74</td>
+                  </tr>
+                  <tr class="ours-row">
+                    <td class="left">Evidence</td><td class="left">Progress (Ours)</td>
+                    <td><strong>84.63</strong></td><td><strong>78.61</strong></td><td><strong>91.01</strong></td><td><strong>88.31</strong></td><td><strong>57.93</strong></td><td><strong>90.88</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">With progress credit fixed, evidence targets outperform agreement by +2.43 benchmark points (78.61 vs. 76.18). With evidence targets fixed, progress credit outperforms a frozen Proposer by +1.30 &plusmn; 0.20 benchmark points (95% CI [0.80, 1.80]) and +2.30 &plusmn; 0.90 paired points in-domain.</p>
+          </div>
+        </div>
+
+        <!-- Control 2: Two Teachers -->
+        <div class="tab-panel" data-panel="two-teachers">
+          <div class="panel-card">
+            <img
+              src="static/images/two_teachers.png"
+              alt="Comparison of agreement and evidence supervision on unanimous base errors"
+              class="zoomable"
+              data-caption="Figure S3: Mechanism comparison between agreement and evidence supervision on unanimous base errors."
+              style="margin:0 auto;"
+            />
+            <p class="figure-caption">
+              <strong>Why evidence targets break Solver bias.</strong> Across the 69 evaluation questions where all five base draws agree on the same wrong answer, the frozen detector supports a different answer on 44 items. There, agreement training repeats the wrong label <strong>100% of the time</strong>, whereas evidence training corrects <strong>36%</strong> of responses (47 of 132 across three seeds). Although 10.9% of detector-supported claims are false under COCO annotations, detector errors are largely decoupled from the Solver's own unanimous errors.
+            </p>
+          </div>
+        </div>
+
+        <!-- Control 3: Menu Size -->
+        <div class="tab-panel" data-panel="menu-size">
+          <div class="panel-card">
+            <div class="split-2">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="left">Candidates / Image</th>
+                      <th>Frozen Proposer</th>
+                      <th>Learned Proposer</th>
+                      <th>Paired Gain</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="left">$N = 3$</td><td>82.36 &plusmn; 0.78</td><td>84.61 &plusmn; 1.27</td><td class="delta-pos">+2.21 &plusmn; 0.60</td>
+                    </tr>
+                    <tr>
+                      <td class="left">$N = 5$</td><td>82.42 &plusmn; 0.71</td><td>85.32 &plusmn; 1.12</td><td class="delta-pos">+2.86 &plusmn; 0.49</td>
+                    </tr>
+                    <tr class="ours-row">
+                      <td class="left">$N = 7$</td><td>82.27 &plusmn; 0.90</td><td><strong>85.75 &plusmn; 1.30</strong></td><td class="delta-pos">+3.44 &plusmn; 0.47</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                <h4>Larger menus enlarge the curriculum gain</h4>
+                <p>Our main experiments use small menus of 2 to 4 verified candidates per image. Expanding the nested menu on images with at least 7 candidates leaves frozen selection flat (~82.3%) while steadily raising the learned Proposer's paired margin from <strong>+2.21</strong> to <strong>+3.44</strong> points.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 4: Equal Wall-Clock Compute -->
+        <div class="tab-panel" data-panel="compute-match">
+          <div class="panel-card">
+            <div class="split-2">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="left">Training Arm</th>
+                      <th>Updates</th>
+                      <th>Wall-Clock</th>
+                      <th>In-Domain</th>
+                      <th>11-Bench Avg.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="left">Single-branch, frozen</td><td>8,000</td><td>42.2 h</td><td>82.15</td><td>77.26</td>
+                    </tr>
+                    <tr>
+                      <td class="left">Single-branch, frozen</td><td>16,000</td><td>84.4 h</td><td>82.67</td><td>77.37</td>
+                    </tr>
+                    <tr class="ours-row">
+                      <td class="left">Ours (paired progress)</td><td>8,000</td><td>85.6 h</td><td><strong>84.63</strong></td><td><strong>78.61</strong></td>
+                    </tr>
+                    <tr>
+                      <td colspan="3" class="left"><strong>Ours &minus; single-branch 16k (paired)</strong></td>
+                      <td class="delta-pos">+1.92 &plusmn; 0.38</td><td class="delta-pos">+1.24 &plusmn; 0.12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout">
+                <h4>Not an artifact of extra compute</h4>
+                <p>Doubling single-branch fine-tuning with a frozen Proposer to 16,000 committed updates matches our total wall-clock time (84.4 h vs. 85.6 h), yet adds only +0.52 in-domain and +0.11 benchmark points. Paired-progress credit remains clearly ahead at equal compute.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Control 5: Fresh Probes & Selections -->
+        <div class="tab-panel" data-panel="fresh-probes">
+          <div class="panel-card">
+            <div class="split-2" style="align-items:start;">
+              <div>
+                <h4 style="margin:0 0 10px;">What the Learned Proposer Selects (Table S10)</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th class="left">Question Property (%)</th>
+                        <th>Menus</th>
+                        <th>Frozen</th>
+                        <th>Learned</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="left">Two named anchors</td><td>38.90</td><td>39.37</td><td class="delta-pos">45.81</td></tr>
+                      <tr><td class="left">Top-4 frequent anchors</td><td>55.46</td><td>54.92</td><td class="delta-pos">47.29</td></tr>
+                      <tr><td class="left">Multiple answers ($|W|&gt;1$)</td><td>8.81</td><td>9.06</td><td>7.64</td></tr>
+                      <tr class="ours-row"><td class="left">Solver misses ($a \notin W$)</td><td>&mdash;</td><td>15.31</td><td><strong>23.74</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h4 style="margin:0 0 10px;">Fresh Probe Generalization (Table S11)</h4>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th class="left">Arm (8,000 updates)</th>
+                        <th>64 Reward Probes</th>
+                        <th>758 Fresh Probes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td class="left">Frozen Proposer</td><td>82.81 &plusmn; 1.56</td><td>81.97 &plusmn; 0.59</td></tr>
+                      <tr class="ours-row"><td class="left">Ours (paired progress)</td><td><strong>86.46 &plusmn; 0.90</strong></td><td><strong>84.04 &plusmn; 0.87</strong></td></tr>
+                      <tr><td class="left">Ours &minus; frozen (paired)</td><td class="delta-pos">+3.65 &plusmn; 0.90</td><td class="delta-pos">+2.07 &plusmn; 0.65</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">Most of the Proposer's advantage transfers to 758 fresh probes from 107 unseen images, while the narrower margin highlights mild probe overfitting.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 5: Qualitative Gallery ======================== -->
+  <section id="qualitative" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Qualitative Showcase</div>
+        <h2>Before &amp; After Grounded Training</h2>
+        <p>Representative Qwen3.5-9B predictions across CV-Bench, MMStar, AI2D, and ChartQA (after 5,000 updates, consistent across all six trained runs), including unchanged out-of-grammar and failure cases. Click any image to inspect closely.</p>
+      </div>
+
+      <div class="tabs" id="qual-filters">
+        <button class="pill-btn active" data-filter="all">All Examples (11)</button>
+        <button class="pill-btn" data-filter="spatial">Spatial &amp; Depth (5)</button>
+        <button class="pill-btn" data-filter="count">Counting &amp; Size (4)</button>
+        <button class="pill-btn" data-filter="limits">Unchanged &amp; Failure (2)</button>
+      </div>
+
+      <div class="qual-grid" id="qual-grid">
+        <article class="qual-card" data-category="spatial">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_1258.jpg" alt="CV-Bench relation car and truck" class="zoomable" data-caption="CV-Bench (Relation): Where is the car (red) relative to the truck? Base: above (wrong) -> Ours: below (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Relation</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Where is the car (red) relative to the truck?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: above &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: below &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="spatial">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_1196.jpg" alt="CV-Bench relation dining table and couch" class="zoomable" data-caption="CV-Bench (Relation): Where is the dining table relative to the couch? Base: above (wrong) -> Ours: below (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Relation</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Where is the dining table relative to the couch?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: above &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: below &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="spatial">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_2107.jpg" alt="CV-Bench distance books, table, bookcase" class="zoomable" data-caption="CV-Bench (Distance): Closer to the books (red): table (blue) or bookcase (green)? Base: bookcase (wrong) -> Ours: table (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Distance</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Closer to the books (red): table (blue) or bookcase (green)?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: bookcase &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: table &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="spatial">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_1474.jpg" alt="CV-Bench depth chair and bookcase" class="zoomable" data-caption="CV-Bench (Depth): Closer to the camera: chair (red) or bookcase (blue)? Base: bookcase (wrong) -> Ours: chair (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Depth</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Closer to the camera: chair (red) or bookcase (blue)?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: bookcase &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: chair &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="spatial">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_1987.jpg" alt="CV-Bench depth trailer and bus" class="zoomable" data-caption="CV-Bench (Depth): Closer to the camera: trailer (red) or bus (blue)? Base: trailer (wrong) -> Ours: bus (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Depth</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Closer to the camera: trailer (red) or bus (blue)?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: trailer &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: bus &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="count">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_756.jpg" alt="CV-Bench count trucks" class="zoomable" data-caption="CV-Bench (Count): How many trucks are in the image? Base: three (wrong) -> Ours: two (correct)." />
+            <span class="qual-tag">CV-Bench &middot; Count</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">How many trucks are in the image?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: three &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: two &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="count">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/mmstar_330.jpg" alt="MMStar count guitarists" class="zoomable" data-caption="MMStar (Count): How many persons are playing guitar in the concert? Base: two (wrong) -> Ours: one (correct)." />
+            <span class="qual-tag">MMStar &middot; Count</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">How many persons are playing guitar in the concert?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: two &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: one &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="count">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/mmstar_508.jpg" alt="MMStar size hoops" class="zoomable" data-caption="MMStar (Size): Are the two hoops in the picture the same size? Base: not the same (wrong) -> Ours: same (correct)." />
+            <span class="qual-tag">MMStar &middot; Size</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Are the two hoops in the picture the same size?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: not same &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: same &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="count">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/ai2d_1752.jpg" alt="AI2D count layers" class="zoomable" data-caption="AI2D (Count): How many layers are shown? Base: eight (wrong) -> Ours: four (correct)." />
+            <span class="qual-tag">AI2D &middot; Count</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">How many layers are shown?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: eight &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill good">Ours: four &check;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="limits">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/chartqa_1165.jpg" alt="ChartQA unchanged example" class="zoomable" data-caption="ChartQA (Unchanged out-of-grammar example): How many countries have a value above 49%? Base: two -> Ours: two (ground truth: three)." />
+            <span class="qual-tag">ChartQA &middot; Unchanged</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">How many countries have a value above 49%?</div>
+            <div class="qual-answers">
+              <span class="ans-pill bad">Base: two &cross;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill bad">Ours: two &cross;</span>
+            </div>
+            <div class="ans-gt">Ground truth: three (outside spatial grammar)</div>
+          </div>
+        </article>
+
+        <article class="qual-card" data-category="limits">
+          <div class="qual-img-wrap">
+            <img src="static/images/qual/cvbench_2004.jpg" alt="CV-Bench failure case cone and pedestrian" class="zoomable" data-caption="CV-Bench (Failure case): Closer to the camera: cone (red) or pedestrian (blue)? Base: traffic cone (correct) -> Ours: pedestrian (wrong)." />
+            <span class="qual-tag">CV-Bench &middot; Failure</span>
+          </div>
+          <div class="qual-body">
+            <div class="qual-q">Closer to the camera: cone (red) or pedestrian (blue)?</div>
+            <div class="qual-answers">
+              <span class="ans-pill good">Base: cone &check;</span>
+              <span class="ans-arrow">&rarr;</span>
+              <span class="ans-pill bad">Ours: pedestrian &cross;</span>
+            </div>
+            <div class="ans-gt">Corrected items still outnumber lost items 28 vs. 15 on CV-Bench</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Section 6: BibTeX ======================== -->
+  <section id="bibtex" class="section section-alt">
+    <div class="container-narrow">
+      <div class="section-header">
+        <div class="section-eyebrow">Citation</div>
+        <h2>BibTeX</h2>
+        <p>If you find our analysis or grounded learning curriculum useful in your research, please consider citing our work.</p>
+      </div>
+
+      <div class="bibtex-card">
+        <button class="copy-btn" id="copy-bibtex" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy BibTeX</span>
+        </button>
+        <pre id="bibtex-code">@article{thawkar2026whattotrust,
+  title   = {What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models},
+  author  = {Thawkar, Ritesh and Ghaboura, Sara and Thawakar, Omkar and Khan, Salman and Khan, Fahad Shahbaz and Laaksonen, Jorma and Anwer, Rao Muhammad},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Footer ======================== -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>What to Trust, What to Learn</strong> &middot; <a href="https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum" target="_blank" rel="noopener">MBZUAI Oryx</a> &amp; Aalto University</p>
+      <p>Built as a clean, static GitHub Pages research showcase. Figures and metrics match the arXiv preprint.</p>
+    </div>
+  </footer>
+
+  <!-- ======================== Lightbox Modal ======================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+</body>
+</html>
