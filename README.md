@@ -2,8 +2,8 @@
 
 <h1>What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models [ICLR 2027 🔥]</h1>
 
-[Ritesh Thawkar](https://scholar.google.com/citations?user=9-2AnjQAAAAJ&hl=en) <sup>1†</sup> &nbsp;
-[Sara Ghaboura](https://scholar.google.com/citations?hl=en&user=SjjZ_v4uuUAC) <sup>1</sup> &nbsp;
+[Ritesh Thawkar](https://scholar.google.com/citations?user=9-2AnjQAAAAJ&hl=en) <sup>1*†</sup> &nbsp;
+[Sara Ghaboura](https://scholar.google.com/citations?hl=en&user=SjjZ_v4uuUAC) <sup>1*</sup> &nbsp;
 [Omkar Thawakar](https://omkarthawakar.github.io) <sup>1</sup> &nbsp;
 [Salman Khan](https://scholar.google.com/citations?hl=en&user=M59O9lkAAAAJ) <sup>1</sup>
 <br>
@@ -23,7 +23,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=BBDDF2&labelColor=5B7DB1&label=issues&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/issues)
 [![GitHub stars](https://img.shields.io/github/stars/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=CFE5F8&labelColor=5B7DB1&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/stargazers)
 
-<em><sup>†Corresponding author</sup></em>
+<em><sup>*Equal contribution &nbsp;&nbsp; †Corresponding author</sup></em>
 
 <img src="docs/static/images/line.png" height="9px">
 
@@ -179,14 +179,6 @@ The Solver maximizes the total probability of all supported answers:
 <p align="center"><em><b>Figure 6.</b> Base model → trained Solver. The curriculum teaches 2D relations (a, b); distance (c) and depth (d) show transfer beyond them. More examples, including failures, are on the <a href="https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/#qualitative">project page</a>.</em></p>
 
 ---
-
-## <img src="https://github.com/user-attachments/assets/af470ecf-8b38-4ec1-87cb-9cc0d02d4a0b" width="40" height="40" alt="release"> Code and Models
-
-- [x] Project page and explainer video
-- [ ] arXiv paper
-- [x] Training code (`glc/` package, Grounded Bank, and Online Joint Proposer–Solver RL)
-- [x] Evaluation code (unified 11-benchmark + 16k continuation evaluator, final-answer scorer, and 10k-resample paired bootstrap)
-- [ ] Model checkpoints on Hugging Face (adapter configs, gate receipts, and SHA-256 checksums in [`release/MANIFEST.json`](release/MANIFEST.json))
 
 ### <img src="https://github.com/user-attachments/assets/f96214d4-5aa2-4424-aca2-82519a1951bf" width="28" height="28" alt="structure"> Project Structure
 
