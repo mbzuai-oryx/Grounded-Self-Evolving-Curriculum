@@ -441,49 +441,75 @@ function initCharts() {
     });
   }
 
-  // 4. Training Dynamics Chart (Table S5)
+  // 4. Training Dynamics Chart (Figure 4 / Table S5 — paper pgfplots style)
   const dynCtx = document.getElementById("dynamicsChart");
   if (dynCtx) {
-    const steps = ["0 (Base)", "128", "256", "500", "1,000", "2,500", "5,000", "8,000"];
+    const steps = ["0", "128", "256", "500", "1k", "2.5k", "5k", "8k"];
+    const paperSerif = '"STIX Two Text", "KaTeX_Main", Georgia, serif';
     new Chart(dynCtx, {
       type: "line",
       data: {
         labels: steps,
         datasets: [
           {
-            label: "Ours (Evidence + Progress Credit)",
+            label: "Ours (Evidence + Progress)",
             data: [69.82, 76.07, 79.30, 80.79, 81.77, 82.22, 84.09, 84.63],
-            borderColor: "#1f9d68",
-            backgroundColor: "rgba(31, 157, 104, 0.1)",
-            borderWidth: 3,
-            pointRadius: 4.5,
-            tension: 0.2,
+            borderColor: "#4285F4",
+            backgroundColor: "#4285F4",
+            pointBackgroundColor: "#4285F4",
+            pointBorderColor: "#4285F4",
+            borderWidth: 2.5,
+            pointRadius: 4,
+            pointHoverRadius: 5.5,
+            tension: 0,
           },
           {
-            label: "Evidence + Frozen Proposer",
+            label: "Evidence + Frozen",
             data: [69.82, 75.64, 78.56, 79.72, 80.32, 80.35, 81.82, 82.29],
-            borderColor: "#f59e0b",
-            borderWidth: 2.4,
+            borderColor: "#F2A950",
+            backgroundColor: "#F2A950",
+            pointBackgroundColor: "#F2A950",
+            pointBorderColor: "#F2A950",
+            borderWidth: 2.2,
             pointRadius: 3.5,
-            tension: 0.2,
+            pointHoverRadius: 5,
+            tension: 0,
           },
           {
-            label: "Evidence + Entropy Credit",
+            label: "Evidence + Entropy",
             data: [69.82, 75.51, 78.21, 79.17, 79.55, 79.48, 80.61, 80.90],
-            borderColor: "#8b5cf6",
+            borderColor: "#A580F2",
+            backgroundColor: "#A580F2",
+            pointBackgroundColor: "#A580F2",
+            pointBorderColor: "#A580F2",
             borderWidth: 2.2,
-            borderDash: [5, 4],
-            pointRadius: 3,
-            tension: 0.2,
+            pointRadius: 3.5,
+            pointHoverRadius: 5,
+            tension: 0,
           },
           {
-            label: "Agreement + Progress Credit",
+            label: "Agreement + Progress",
             data: [69.82, 71.00, 71.60, 72.00, 72.20, 72.27, 72.36, 72.41],
-            borderColor: "#ef4444",
-            borderWidth: 2.2,
-            borderDash: [3, 3],
-            pointRadius: 3,
-            tension: 0.2,
+            borderColor: "#D9483E",
+            backgroundColor: "#D9483E",
+            pointBackgroundColor: "#D9483E",
+            pointBorderColor: "#D9483E",
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 3.2,
+            pointHoverRadius: 4.8,
+            tension: 0,
+          },
+          {
+            label: "Base model (69.82%)",
+            data: [69.82, 69.82, 69.82, 69.82, 69.82, 69.82, 69.82, 69.82],
+            borderColor: "#94A3B8",
+            backgroundColor: "#94A3B8",
+            borderWidth: 1.4,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            pointHoverRadius: 0,
+            tension: 0,
           },
         ],
       },
@@ -495,16 +521,48 @@ function initCharts() {
           y: {
             min: 68,
             max: 86,
-            grid: { color: "#f1f5f9" },
-            title: { display: true, text: "In-domain Accuracy on 1,839 Questions (%)", font: { weight: 600 } },
+            border: { display: true, color: "#1e293b", width: 1.2 },
+            grid: { color: "rgba(148, 163, 184, 0.24)", tickLength: 4 },
+            ticks: {
+              stepSize: 5,
+              color: "#1e293b",
+              font: { family: paperSerif, size: 12.5 },
+            },
+            title: {
+              display: true,
+              text: "In-domain accuracy (%)",
+              color: "#0f172a",
+              font: { family: paperSerif, size: 13.5, weight: 600 },
+            },
           },
           x: {
-            grid: { display: false },
-            title: { display: true, text: "Committed Solver Updates", font: { weight: 600 } },
+            border: { display: true, color: "#1e293b", width: 1.2 },
+            grid: { color: "rgba(148, 163, 184, 0.16)", tickLength: 4 },
+            ticks: {
+              color: "#1e293b",
+              font: { family: paperSerif, size: 12.5 },
+            },
+            title: {
+              display: true,
+              text: "Solver updates",
+              color: "#0f172a",
+              font: { family: paperSerif, size: 13.5, weight: 600 },
+            },
           },
         },
         plugins: {
-          legend: { position: "top", labels: { boxWidth: 14, usePointStyle: true } },
+          legend: {
+            position: "top",
+            labels: {
+              usePointStyle: true,
+              pointStyle: "circle",
+              boxWidth: 8,
+              boxHeight: 8,
+              padding: 14,
+              color: "#1e293b",
+              font: { family: paperSerif, size: 12.5 },
+            },
+          },
           tooltip: {
             callbacks: {
               label: (ctx) => `${ctx.dataset.label}: ${ctx.raw.toFixed(2)}%`,

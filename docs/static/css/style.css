@@ -658,6 +658,15 @@ a:hover {
   box-shadow: var(--shadow-sm);
 }
 
+.dynamics-card {
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+
+.dynamics-card .chart-wrap {
+  height: 360px;
+}
+
 .split-2 {
   display: grid;
   grid-template-columns: 1.25fr 0.75fr;
