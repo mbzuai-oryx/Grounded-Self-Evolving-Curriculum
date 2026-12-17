@@ -7,9 +7,9 @@
 [Omkar Thawakar](https://omkarthawakar.github.io) <sup>1</sup> &nbsp;
 [Salman Khan](https://scholar.google.com/citations?hl=en&user=M59O9lkAAAAJ) <sup>1</sup>
 <br>
-[Fahad Shahbaz Khan](https://openreview.net/profile?id=~Fahad_Shahbaz_Khan1) <sup>1,2</sup> &nbsp;
+[Fahad Shahbaz Khan](https://scholar.google.com/citations?user=zvaeYnUAAAAJ&hl=en&oi=ao) <sup>1,2</sup> &nbsp;
 [Jorma Laaksonen](https://scholar.google.com/citations?user=qQP6WXIAAAAJ&hl=en) <sup>3</sup> &nbsp;
-[Rao M. Anwer](https://scholar.google.com/citations?hl=en&user=_KlvMVoAAAAJ) <sup>1,3</sup>
+[Rao M. Anwer](https://scholar.google.com/citations?hl=en&user=_KlvMVoAAAAJ) <sup>1</sup>
 
 <sup>1</sup>Mohamed bin Zayed University of AI &nbsp;&nbsp;
 <sup>2</sup>Linköping University &nbsp;&nbsp;
