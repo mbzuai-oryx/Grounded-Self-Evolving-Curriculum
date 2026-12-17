@@ -28,17 +28,120 @@ function initTabs() {
   });
 }
 
-/* ---------- Method 4-Step Stepper ---------- */
+/* ---------- Method 4-Step Stepper (Auto-Looping) ---------- */
 function initStepper() {
-  const buttons = document.querySelectorAll(".step-btn");
-  const details = document.querySelectorAll(".step-detail");
-  buttons.forEach((btn) => {
+  const container = document.getElementById("method-stepper") || document.querySelector(".stepper");
+  if (!container) return;
+
+  const buttons = Array.from(container.querySelectorAll(".step-btn"));
+  const details = Array.from(container.querySelectorAll(".step-detail"));
+  const toggleBtn = document.getElementById("stepper-toggle");
+  const statusText = document.getElementById("stepper-status-text");
+  if (!buttons.length) return;
+
+  const STEP_MS = 5200;
+  let currentIndex = 0;
+  let remainingMs = STEP_MS;
+  let startedAt = null;
+  let timerId = null;
+  let userPaused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let hoverPaused = false;
+
+  function restartProgressBar(btn) {
+    const bar = btn.querySelector(".step-progress");
+    if (!bar) return;
+    bar.style.animation = "none";
+    void bar.offsetWidth;
+    bar.style.animation = "";
+  }
+
+  function updateStatusUI() {
+    container.classList.toggle("paused", userPaused);
+    container.classList.toggle("hover-paused", hoverPaused && !userPaused);
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      const icon = toggleBtn.querySelector(".toggle-icon");
+      const label = toggleBtn.querySelector(".toggle-label");
+      if (icon) icon.innerHTML = userPaused ? "&#9654;" : "&#10074;&#10074;";
+      if (label) label.textContent = userPaused ? "Play" : "Pause";
+    }
+    if (statusText) {
+      if (userPaused) {
+        statusText.textContent = "Walkthrough paused · Click Play or any step to explore";
+      } else if (hoverPaused) {
+        statusText.textContent = "Paused while reading · Move pointer away to resume loop";
+      } else {
+        statusText.textContent = "Looping 4-stage walkthrough · Hover or click any step to inspect";
+      }
+    }
+  }
+
+  function clearTimer() {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+      timerId = null;
+    }
+  }
+
+  function scheduleNext() {
+    clearTimer();
+    if (userPaused || hoverPaused) return;
+    startedAt = performance.now();
+    timerId = setTimeout(() => {
+      goToStep((currentIndex + 1) % buttons.length);
+    }, Math.max(80, remainingMs));
+  }
+
+  function goToStep(index) {
+    currentIndex = index;
+    remainingMs = STEP_MS;
+    const activeBtn = buttons[currentIndex];
+    const targetStep = activeBtn.dataset.step;
+
+    buttons.forEach((b) => b.classList.toggle("active", b === activeBtn));
+    details.forEach((d) => d.classList.toggle("active", d.dataset.step === targetStep));
+    restartProgressBar(activeBtn);
+    scheduleNext();
+  }
+
+  buttons.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      const idx = btn.dataset.step;
-      buttons.forEach((b) => b.classList.toggle("active", b === btn));
-      details.forEach((d) => d.classList.toggle("active", d.dataset.step === idx));
+      goToStep(idx);
     });
   });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      if (userPaused) {
+        if (startedAt !== null && !hoverPaused) {
+          remainingMs = Math.max(80, remainingMs - (performance.now() - startedAt));
+        }
+        clearTimer();
+      } else {
+        scheduleNext();
+      }
+      updateStatusUI();
+    });
+  }
+
+  container.addEventListener("mouseenter", () => {
+    hoverPaused = true;
+    if (!userPaused && startedAt !== null) {
+      remainingMs = Math.max(80, remainingMs - (performance.now() - startedAt));
+    }
+    clearTimer();
+    updateStatusUI();
+  });
+
+  container.addEventListener("mouseleave", () => {
+    hoverPaused = false;
+    updateStatusUI();
+    scheduleNext();
+  });
+
+  updateStatusUI();
+  goToStep(0);
 }
 
 /* ---------- Qualitative Gallery Filters ---------- */
@@ -142,7 +245,7 @@ function initScrollSpy() {
 function initCharts() {
   if (typeof Chart === "undefined") return;
 
-  Chart.defaults.font.family = '"Inter", -apple-system, BlinkMacSystemFont, sans-serif';
+  Chart.defaults.font.family = '"Google Sans", -apple-system, BlinkMacSystemFont, sans-serif';
   Chart.defaults.color = "#475569";
 
   // 1. Solver Bias Chart (Table S2)

@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- KaTeX for crisp equations -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -48,11 +48,9 @@
   <!-- ======================== Hero Section ======================== -->
   <section id="top" class="hero">
     <div class="container">
-      <div class="hero-badge">MBZUAI Oryx &middot; Aalto University &middot; Preprint</div>
-
       <h1>
-        <span class="accent">What to Trust, What to Learn:</span> A Grounded Learning<br />
-        Curriculum for Self-Evolving Large Multimodal Models
+        <span class="title-line"><span class="accent">What to Trust, What to Learn:</span> A Grounded Learning</span>
+        <span class="title-line">Curriculum for Self-Evolving Large Multimodal Models</span>
       </h1>
 
       <div class="authors">
@@ -91,7 +89,7 @@
 
         <a class="btn btn-blue" href="#video">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          90s Explainer Video
+          73s Explainer Video
         </a>
 
         <a class="btn btn-outline" href="#bibtex">
@@ -357,23 +355,38 @@
       </div>
 
       <!-- Interactive 4-Step Walkthrough -->
-      <div class="stepper">
+      <div class="stepper" id="method-stepper">
+        <div class="stepper-bar">
+          <div class="stepper-status">
+            <span class="stepper-dot" aria-hidden="true"></span>
+            <span id="stepper-status-text">Looping 4-stage walkthrough &middot; Hover or click any step to inspect</span>
+          </div>
+          <button type="button" class="stepper-toggle" id="stepper-toggle" aria-pressed="false">
+            <span class="toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
+            <span class="toggle-label">Pause</span>
+          </button>
+        </div>
+
         <div class="step-tabs">
-          <button class="step-btn active" data-step="1">
+          <button type="button" class="step-btn active" data-step="1">
             <div class="step-num">Step 1</div>
             <div class="step-title">Grounded Candidates</div>
+            <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button class="step-btn" data-step="2">
+          <button type="button" class="step-btn" data-step="2">
             <div class="step-num">Step 2</div>
             <div class="step-title">Supported-Set Loss</div>
+            <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button class="step-btn" data-step="3">
+          <button type="button" class="step-btn" data-step="3">
             <div class="step-num">Step 3</div>
             <div class="step-title">Matched Solver Trials</div>
+            <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button class="step-btn" data-step="4">
+          <button type="button" class="step-btn" data-step="4">
             <div class="step-num">Step 4</div>
             <div class="step-title">Commit &amp; Credit</div>
+            <span class="step-progress" aria-hidden="true"></span>
           </button>
         </div>
 
@@ -806,7 +819,7 @@
                     <tr class="ours-row">
                       <td class="left">Ours (paired progress)</td><td>8,000</td><td>85.6 h</td><td><strong>84.63</strong></td><td><strong>78.61</strong></td>
                     </tr>
-                    <tr>
+                    <tr class="group-sep">
                       <td colspan="3" class="left"><strong>Ours &minus; single-branch 16k (paired)</strong></td>
                       <td class="delta-pos">+1.92 &plusmn; 0.38</td><td class="delta-pos">+1.24 &plusmn; 0.12</td>
                     </tr>
@@ -860,7 +873,7 @@
                     <tbody>
                       <tr><td class="left">Frozen Proposer</td><td>82.81 &plusmn; 1.56</td><td>81.97 &plusmn; 0.59</td></tr>
                       <tr class="ours-row"><td class="left">Ours (paired progress)</td><td><strong>86.46 &plusmn; 0.90</strong></td><td><strong>84.04 &plusmn; 0.87</strong></td></tr>
-                      <tr><td class="left">Ours &minus; frozen (paired)</td><td class="delta-pos">+3.65 &plusmn; 0.90</td><td class="delta-pos">+2.07 &plusmn; 0.65</td></tr>
+                      <tr class="group-sep"><td class="left">Ours &minus; frozen (paired)</td><td class="delta-pos">+3.65 &plusmn; 0.90</td><td class="delta-pos">+2.07 &plusmn; 0.65</td></tr>
                     </tbody>
                   </table>
                 </div>
