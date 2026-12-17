@@ -231,7 +231,26 @@ a:hover {
   gap: 4px 20px;
   font-size: 0.92rem;
   color: var(--ink-muted);
-  margin-bottom: 26px;
+  margin-bottom: 14px;
+}
+
+.venue-line {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.venue-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
 }
 
 .affiliations sup {

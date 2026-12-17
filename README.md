@@ -1,6 +1,7 @@
 # What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models
 
 <p align="center">
+  <img src="https://img.shields.io/badge/ICLR-2027-15803D?style=for-the-badge" alt="ICLR 2027" />
   <a href="https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/">
     <img src="https://img.shields.io/badge/Project-Page-1565C0?style=for-the-badge" alt="Project Page" />
   </a>
