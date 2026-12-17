@@ -422,21 +422,6 @@
 
       <!-- Tab 1: Qwen Family (Table 1) -->
       <div class="tab-panel active" data-panel="qwen-results">
-        <div class="panel-card" style="margin-bottom:20px;">
-          <div class="sub-selector">
-            <h4>Per-Benchmark Gain Over Base Model</h4>
-            <div class="pill-group" id="backbone-pills">
-              <button class="pill-btn active" data-backbone="qwen35">Qwen3.5-9B (+3.03)</button>
-              <button class="pill-btn" data-backbone="qwen3">Qwen3-VL-8B (+2.60)</button>
-              <button class="pill-btn" data-backbone="qwen25">Qwen2.5-VL-7B (+2.88)</button>
-            </div>
-          </div>
-          <div class="chart-wrap-sm">
-            <canvas id="qwenDeltaChart"></canvas>
-          </div>
-          <p class="table-note">Gains concentrate on spatial and object-relation benchmarks such as CV-Bench (+4.85) and MMBench (+4.80), while out-of-grammar ChartQA changes by only +0.40 points.</p>
-        </div>
-
         <div class="table-wrap">
           <table class="data-table compact">
             <thead>
@@ -556,12 +541,6 @@
 
       <!-- Tab 2: Additional Model Families (Table 2) -->
       <div class="tab-panel" data-panel="family-results">
-        <div class="panel-card" style="margin-bottom:20px;">
-          <div class="chart-wrap-sm">
-            <canvas id="generalityChart"></canvas>
-          </div>
-        </div>
-
         <div class="table-wrap">
           <table class="data-table">
             <thead>
