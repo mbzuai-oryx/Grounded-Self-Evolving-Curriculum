@@ -1256,6 +1256,17 @@ table.data-table.compact thead th {
   line-height: 1.52;
 }
 
+.results-block + .results-block {
+  margin-top: 34px;
+}
+
+.results-table-title {
+  margin: 0 0 10px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .sub-selector {
   display: flex;
   flex-wrap: wrap;
