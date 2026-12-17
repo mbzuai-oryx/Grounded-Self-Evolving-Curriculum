@@ -35,15 +35,15 @@
 
 ## <img src="https://github.com/user-attachments/assets/1abcf195-ad44-4500-a14b-f1a4bef9b748" width="40" height="40" alt="updates"> Latest Updates
 
-🔥🔥 **[Dec 2026]** Our paper is accepted to ICLR 2027.<br>
-🌐 **[Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
-⏳ **[Coming soon]** arXiv paper, training and evaluation code, and model checkpoints.
+🔥🔥 **[17 Dec 2026]** Our paper is accepted to ICLR 2027.<br>
+🌐 **[18 Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
+⏳ **[18 Dec 2026]** arXiv paper, training and evaluation code, and model checkpoints.
 
 ---
 
 ## 💡 Overview
 
-Self-evolving multimodal models improve without human labels: a **Proposer** asks questions about unlabeled images and a **Solver** learns to answer them. Current methods take both training signals from the Solver itself. The majority answer becomes the label, and disagreement becomes the question reward. Both signals can fail.
+Self-evolving multimodal models improve without human labels: a **Proposer** asks questions about unlabeled images and a **Solver** learns to answer them. Current methods derive both training signals from the Solver. The majority answer becomes the label, and disagreement becomes the reward for asking questions. Both signals can fail.
 
 Our **grounded learning curriculum** separates the two decisions:
 
@@ -77,7 +77,7 @@ It uses no task-specific question–answer labels, teacher model, or answer judg
 - **Proposer bias: disagreement is not teaching value.** On synthetic scenes with checkable answers, training the Proposer on an entropy reward raises invalid questions from **20.8% to 36.5%**.
 
 <p align="center">
-  <img src="figures/bias_evidence.png" width="85%" alt="Unanimous error rates for seven checkpoints and invalid question rates under four rewards">
+  <img src="docs/static/images/bias_evidence.png" width="85%" alt="Unanimous error rates for seven checkpoints and invalid question rates under four rewards">
 </p>
 <p align="center"><em><b>Figure 2.</b> <b>(a)</b> Share of wrong majority answers on which all five samples agree. <b>(b)</b> Share (%) of questions written by a Qwen3.5-4B Proposer after 64 updates with each reward.</em></p>
 
@@ -153,7 +153,7 @@ The Solver maximizes the total probability of all supported answers:
 <sub>Accuracy (%), Qwen3.5-9B, mean over three seeds. In-domain: 1,839 held-out spatial questions scored against COCO annotations.</sub>
 
 <p align="center">
-  <img src="figures/ablation_curves.png" width="90%" alt="In-domain accuracy and question selection over 8,000 Solver updates">
+  <img src="docs/static/images/ablation_curves.png" width="90%" alt="In-domain accuracy and question selection over 8,000 Solver updates">
 </p>
 <p align="center"><em><b>Figure 4.</b> Evidence targets keep improving the Solver while agreement targets stall near 72%. Progress credit pulls ahead of frozen and entropy-credited Proposers, and keeps selecting questions the Solver has not yet solved.</em></p>
 
@@ -174,7 +174,7 @@ The Solver maximizes the total probability of all supported answers:
 ## <img src="https://github.com/user-attachments/assets/e8e2980a-ab6d-4b71-8906-c385e0c4d19e" width="40" height="40" alt="qualitative"> Qualitative Results
 
 <p align="center">
-  <img src="figures/qualitative.png" width="95%" alt="Four spatial questions answered correctly after grounded training">
+  <img src="docs/static/images/qualitative.png" width="95%" alt="Four spatial questions answered correctly after grounded training">
 </p>
 <p align="center"><em><b>Figure 6.</b> Base model → trained Solver. The curriculum teaches 2D relations (a, b); distance (c) and depth (d) show transfer beyond them. More examples, including failures, are on the <a href="https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/#qualitative">project page</a>.</em></p>
 
