@@ -70,7 +70,7 @@
       </div>
 
       <div class="venue-line">
-        <span class="venue-pill">ICLR 2027</span>
+        <span class="venue-pill">&#128293; ICLR 2027</span>
       </div>
 
       <!-- Resource Action Bar (Swap hrefs once arXiv & HuggingFace links are live) -->
@@ -103,35 +103,7 @@
         </a>
       </div>
 
-      <!-- 4-Stat TL;DR Strip -->
-      <div class="tldr-grid">
-        <div class="tldr-card highlight">
-          <div class="tldr-value">+14.81 pp</div>
-          <div class="tldr-label">In-Domain Gain</div>
-          <div class="tldr-sub">Qwen3.5-9B (69.82% &rarr; 84.63%)</div>
-        </div>
-        <div class="tldr-card highlight">
-          <div class="tldr-value">+3.03 pts</div>
-          <div class="tldr-label">11-Benchmark Avg.</div>
-          <div class="tldr-sub">+4.85 CV-Bench, +4.80 MMBench</div>
-        </div>
-        <div class="tldr-card">
-          <div class="tldr-value">6 Families</div>
-          <div class="tldr-label">Consistent Transfer</div>
-          <div class="tldr-sub">Qwen, InternVL3.5, LLaVA-OV, Gemma3</div>
-        </div>
-        <div class="tldr-card">
-          <div class="tldr-value">0 QA Labels</div>
-          <div class="tldr-label">No Teacher or Judge</div>
-          <div class="tldr-sub">Grounded by a frozen detector</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================== Overview: Video, Teaser & Abstract ======================== -->
-  <section id="overview" class="section section-alt">
-    <div class="container">
+      <!-- Explainer Video Showcase -->
       <div id="video" class="video-card">
         <div class="video-header">
           <h3>
@@ -153,6 +125,18 @@
           <source src="static/video/explainer.mp4" type="video/mp4" />
           Your browser does not support HTML5 video. You can <a href="static/video/explainer.mp4">download the explainer video</a> directly.
         </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== Overview: Abstract & Teaser ======================== -->
+  <section id="overview" class="section section-alt">
+    <div class="container">
+      <div class="abstract-box">
+        <h3>Abstract</h3>
+        <p>
+          In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer is treated as a self-defined &ldquo;golden label&rdquo;. This avoids human labels but raises a fundamental question: <strong>how is self-evolution steered, and can its self-rewarding signal be trusted?</strong> We identify two failure modes: <em>Proposer bias</em>, where question rewards favor invalid or unhelpful tasks, and <em>Solver bias</em>, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose <strong>a grounded learning curriculum</strong> that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on separate probe images. No task-specific question-answer labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80). The same curriculum improves Qwen2.5-VL-7B and Qwen3-VL-8B, with average gains of +2.88 and +2.60 points, respectively, showing consistent gains across backbones. Most of the performance gain comes from the evidence-grounded targets, which outperform majority-vote targets by 2.43 points, while a learned Proposer adds a smaller but consistent 1.30-point gain over a frozen one (95% CI [0.80, 1.80]).
+        </p>
       </div>
 
       <div class="figure-card">
@@ -183,13 +167,6 @@
           <h3>Grounded Learning Curriculum</h3>
           <p>Separates <em>what to trust</em> (detector-supported answer sets) from <em>what to learn</em> (paired probe-progress credit), outperforming majority-vote targets by +2.43 benchmark points.</p>
         </div>
-      </div>
-
-      <div class="abstract-box">
-        <h3>Abstract</h3>
-        <p>
-          In the self-evolving paradigm of large multimodal models, a Proposer and a Solver derived from a shared backbone cooperate in a closed training loop: the Proposer generates questions from visual input, and the Solver's most frequent answer is treated as a self-defined &ldquo;golden label&rdquo;. This avoids human labels but raises a fundamental question: <strong>how is self-evolution steered, and can its self-rewarding signal be trusted?</strong> We identify two failure modes: <em>Proposer bias</em>, where question rewards favor invalid or unhelpful tasks, and <em>Solver bias</em>, where agreement-based supervision reinforces shared errors as self-generated ground truth. Across seven checkpoints on POPE and HallusionBench, unanimous errors account for 14.5% to 76.7% of wrong majority answers, while entropy-targeted question rewards can further increase invalid questions. We propose <strong>a grounded learning curriculum</strong> that separates what to trust from what to learn. A frozen detector grounds candidate questions in visual evidence and constructs supported answer sets in place of Solver consensus. The Solver learns from the full supported set, while the Proposer earns credit only when matched trial updates yield greater Solver progress on separate probe images. No task-specific question-answer labels, teacher model, or answer judge are used, preserving the self-evolving setting while grounding its signals in visual evidence. On eleven standard benchmarks, our curriculum raises Qwen3.5-9B's average accuracy from 75.58% to 78.61%, with the largest gains on CV-Bench (+4.85) and MMBench (+4.80). The same curriculum improves Qwen2.5-VL-7B and Qwen3-VL-8B, with average gains of +2.88 and +2.60 points, respectively, showing consistent gains across backbones. Most of the performance gain comes from the evidence-grounded targets, which outperform majority-vote targets by 2.43 points, while a learned Proposer adds a smaller but consistent 1.30-point gain over a frozen one (95% CI [0.80, 1.80]).
-        </p>
       </div>
     </div>
   </section>

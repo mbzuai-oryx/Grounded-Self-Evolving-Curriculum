@@ -243,6 +243,7 @@ a:hover {
 .venue-pill {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 5px 16px;
   border-radius: 999px;
   font-size: 0.94rem;
@@ -438,7 +439,8 @@ a:hover {
   border-radius: var(--radius-lg);
   padding: 18px;
   box-shadow: var(--shadow-md);
-  margin-bottom: 24px;
+  text-align: left;
+  margin-bottom: 0;
 }
 
 .video-header {
@@ -558,7 +560,8 @@ a:hover {
 }
 
 .abstract-box {
-  margin-top: 28px;
+  margin-top: 0;
+  margin-bottom: 26px;
   background: var(--surface);
   border: 1px solid var(--blue-border);
   border-left: 4px solid var(--blue);
