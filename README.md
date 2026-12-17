@@ -71,7 +71,7 @@ It uses no task-specific question–answer labels, teacher model, or answer judg
 
 ---
 
-## <img src="https://github.com/user-attachments/assets/bdd52751-8503-4b30-9a85-e4e17f69242c" width="40" height="40" alt="diagnosis"> Why Self-Evolving Signals Fail
+## <img src="https://github.com/user-attachments/assets/57f307d0-ea7a-424f-900d-c1840702df32" width="40" height="40" alt="diagnosis"> Why Self-Evolving Signals Fail
 
 - **Solver bias: agreement is not correctness.** When the majority answer is wrong, all five sampled answers agree on it in **14.5–76.7%** of cases, across seven checkpoints on POPE and HallusionBench. No score computed only from vote counts can flag these errors.
 - **Proposer bias: disagreement is not teaching value.** On synthetic scenes with checkable answers, training the Proposer on an entropy reward raises invalid questions from **20.8% to 36.5%**.
