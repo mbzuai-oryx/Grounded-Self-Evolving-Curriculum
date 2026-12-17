@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "gain": 0.0917,
+  "cut_increase": -0.0792,
+  "by_family_gain": {
+    "prog_chart": 0.0125,
+    "sci_diagram_geom": 0.1625,
+    "visual_verify": 0.1
+  },
+  "pin_spec_sha256": "9579c4696ba5062562dc46e48a3d37f41844b0f069bc7034f5d4d732b3e5bacf",
+  "pin_bank_sha256": "4b5c8cf1c194bd8a48ba9caaf500dd22fe82e7a80d4591a0be20c585971a4bc6",
+  "cap": 512
+}

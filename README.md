@@ -184,16 +184,123 @@ The Solver maximizes the total probability of all supported answers:
 
 - [x] Project page and explainer video
 - [ ] arXiv paper
-- [ ] Training code
-- [ ] Evaluation code
-- [ ] Model checkpoints on Hugging Face
+- [x] Training code (`glc/` package, Grounded Bank, and Online Joint Proposer–Solver RL)
+- [x] Evaluation code (unified 11-benchmark + 16k continuation evaluator, final-answer scorer, and 10k-resample paired bootstrap)
+- [ ] Model checkpoints on Hugging Face (adapter configs, gate receipts, and SHA-256 checksums in [`release/MANIFEST.json`](release/MANIFEST.json))
 
-<!-- Add Installation, Training and Evaluation commands here at release.
-Suggested icons:
-Data:              <img src="https://github.com/user-attachments/assets/8a9df38f-1830-4359-86cd-ed95fc3b39dd" width="40" height="40" alt="data">
-Download:          <img src="https://github.com/user-attachments/assets/2e19e70d-4f4d-4a98-a200-854a80de3cb9" width="40" height="40" alt="download">
-Project structure: <img src="https://github.com/user-attachments/assets/f96214d4-5aa2-4424-aca2-82519a1951bf" width="40" height="40" alt="structure">
--->
+### <img src="https://github.com/user-attachments/assets/f96214d4-5aa2-4424-aca2-82519a1951bf" width="28" height="28" alt="structure"> Project Structure
+
+```text
+.
+├── docs/                       # Project page and qualitative examples
+├── glc/                        # Installable Python package & unified CLI (`pip install -e .`)
+│   ├── inference.py            # Standalone HuggingFace + PEFT inference (`GroundedVLM`, 16k continuation)
+│   ├── consolidation.py        # Exact rank-(r1 + r2) block-diagonal LoRA direct-sum consolidation
+│   ├── curriculum.py           # Grounded high-resolution task specs & generators
+│   ├── probe.py                # Pixel-disjoint HeldoutProbe learnability gate interface
+│   ├── pipelines.py            # Canonical training, evaluation, scoring, and paired-bootstrap runners
+│   └── cli.py                  # Unified CLI (`glc list-adapters | predict | consolidate | train-joint | ...`)
+├── experiments/
+│   ├── bias_diagnosis/         # Solver unanimous-error prevalence & Proposer bias diagnostics
+│   └── methods/
+│       ├── common/             # Unified 11-benchmark evaluator (`eval_peft.py`), `score_final.py`, `paired_test.py`
+│       ├── evolmm/code/src/    # Shared multimodal RL core (`VLMCore`, `PolicyUpdater`, Dr. GRPO + EOS replay)
+│       └── ours/               # Grounded Bank, Online Joint Proposer-Solver RL (`v3_joint_train.py`), `HeldoutProbe`
+├── release/                    # Gate-verified Solver PEFT configs, gate receipts, and SHA-256 `MANIFEST.json`
+├── results/                    # Measured 11-benchmark scores and 10,000-resample paired bootstrap tests
+├── src/                        # Multimodal prompt encoding, detector/chart verifiers, and benchmark parsers
+└── tests/                      # Unit tests for `glc` package, LoRA consolidation, and answer extraction
+```
+
+### <img src="https://github.com/user-attachments/assets/2e19e70d-4f4d-4a98-a200-854a80de3cb9" width="28" height="28" alt="download"> Installation & Quickstart Inference
+
+**Requirements:** Python $\ge 3.10$ and PyTorch $\ge 2.5$ (CUDA or ROCm).
+
+```bash
+git clone https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum.git
+cd Grounded-Self-Evolving-Curriculum
+pip install -r requirements.txt
+pip install -e .
+
+# Run fast verification tests and inspect gate-verified adapters
+python3 -m unittest discover -s tests -p "test_*.py" -v
+glc list-adapters
+```
+
+**Standalone Python Inference** (only the Solver LoRA adapter runs at test time — zero external detectors or OCR):
+
+```python
+from glc import GroundedVLM
+
+vlm = GroundedVLM(
+    base_model="Qwen/Qwen3.5-9B",
+    adapter_path="release/adapters/qwen35_9b_joint_v4_learned_s43",
+    device="cuda:0",
+    dtype="bfloat16",
+)
+pred = vlm.predict(
+    image="docs/static/images/qual/chartqa_1165.jpg",
+    question="What is the difference between the two highest bars?",
+)
+print("Final answer:", pred.final_answer)
+```
+
+Or from the command line:
+
+```bash
+glc predict \
+  --base Qwen/Qwen3.5-9B \
+  --adapter release/adapters/qwen35_9b_joint_v4_learned_s43 \
+  --image docs/static/images/qual/chartqa_1165.jpg \
+  --question "What is the difference between the two highest bars?"
+```
+
+### <img src="https://github.com/user-attachments/assets/8a9df38f-1830-4359-86cd-ed95fc3b39dd" width="28" height="28" alt="data"> Training, Consolidation & Unified Evaluation
+
+1. **Compile Grounded Universe & Pixel-Disjoint `HeldoutProbe`:**
+   ```bash
+   export GLC_DATA_ROOT=/path/to/unlabeled_datasets
+   glc curriculum -- build_universe /path/to/universe_v4
+   glc curriculum -- build_oi_v4 /path/to/universe_v4
+   ```
+
+2. **Online Joint Proposer–Solver RL (8 GPUs per seed):**
+   ```bash
+   torchrun --nproc_per_node=8 experiments/methods/ours/hard_questions/v3_joint_train.py \
+     --base Qwen/Qwen3.5-9B \
+     --universe_dir /path/to/universe_v4 \
+     --output_dir /path/to/runs/v4_train \
+     --run_name v4_learned_s42 \
+     --curriculum_version v4 --loss_norm dr_grpo --decision_bce 0.80 \
+     --reas_gap_bonus 0.35 --k_proposals 3 --max_eval_per_rank 2 \
+     --ema_decay 0.95 --ema_start_step 30 --total_steps 80 \
+     --lr 5e-5 --proposer_lr 5e-5 --kl_coef 0.03 \
+     --learnability_probe /path/to/universe_v4/probe_full/spec.json \
+     --seed 42
+   ```
+   *(Add `--freeze_proposer` for the Frozen Proposer control, `--solver_label agreement_final` for Majority-Vote Agreement, or `--zero_tool` with `probe_unsup/spec.json` for strictly zero-tool programmatic self-evolution.)*
+
+3. **Two-Stage Block-Diagonal LoRA Consolidation (`glc consolidate`):**
+   ```bash
+   glc consolidate \
+     --stage1-adapter release/adapters/qwen35_9b_grounded_bank_s42 \
+     --stage2-adapter release/adapters/qwen35_9b_joint_v4_learned_s42 \
+     --output-dir /path/to/glc_v4_s42 \
+     --w-stage1 0.50 --w-stage2 0.60 --w-stage2-exclusive 1.00
+   ```
+
+4. **Frozen 11-Benchmark + 16,384-Token Evaluation & Paired Bootstrap Testing:**
+   ```bash
+   glc evaluate -- --base Qwen/Qwen3.5-9B --adapter /path/to/adapter \
+     --endpoint my_model --out /path/to/stage1 --shard 0 --shards 1
+   glc evaluate -- --base Qwen/Qwen3.5-9B --adapter /path/to/adapter \
+     --endpoint my_model --out /path/to/long16k \
+     --redo_cutoff /path/to/stage1/my_model --max_new_tokens 16384
+   glc score -- /path/to/panel my_model=/path/to/stage1/my_model:/path/to/long16k/my_model \
+     --results /path/to/scores.json
+   glc paired-test -- /path/to/panel base_qwen35 my_model \
+     --results /path/to/scores.json --out /path/to/paired_tests.json
+   ```
 
 ---
 
@@ -211,13 +318,11 @@ If you find our work useful in your research, please consider citing:
 }
 ```
 
-<!-- Uncomment once a LICENSE file is in the repository:
 ---
 
 ## ⚖️ License
 
-This project is licensed under the [NAME] license. See the [LICENSE](LICENSE) file for details.
--->
+This project is licensed under the Apache-2.0 license. See the [LICENSE](LICENSE) file for details.
 
 ---
 

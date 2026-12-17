@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "gain": 0.19,
+  "cut_increase": 0.0,
+  "by_family_gain": {},
+  "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+  "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+  "cap": 1024
+}

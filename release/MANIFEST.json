@@ -1,0 +1,425 @@
+{
+  "project": "Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+  "protocol": "11 benchmarks, direct prompts, thinking=False, greedy decoding, 16,384-token cutoff rerun (unfinished=wrong), final-answer parser",
+  "adapters": [
+    {
+      "adapter_id": "qwen35_9b_grounded_bank_s42",
+      "description": "Stage-1 Grounded Bank (seed 42)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "pd_ev_guard_s42_step600",
+      "avg11": 80.37,
+      "per_benchmark": {
+        "mmmu": 71.0,
+        "aokvqa": 66.05,
+        "mmstar": 75.4,
+        "mmbench_circular": 88.57,
+        "realworldqa": 75.95,
+        "ai2d": 87.86,
+        "chartqa": 85.84,
+        "mathvista": 82.5,
+        "pope_acc": 89.4,
+        "hallusionbench_aacc": 73.08,
+        "cvbench": 88.39
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.3,
+        "cut_increase": 0.0,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "11b8fc4e1b897dabef1fe0ef3baed7d620d19337ea8fc1d6d5bbc79d139300d7",
+        "adapter_model.safetensors": "2c2c9f94901acd7020baf59a5a5182c051fc535116191c1845942c85e8c9b4fe",
+        "size_bytes": 116429688
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_grounded_bank_s43",
+      "description": "Stage-1 Grounded Bank (seed 43)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "pd_ev_guard_s43_step600",
+      "avg11": 80.41,
+      "per_benchmark": {
+        "mmmu": 70.67,
+        "aokvqa": 67.84,
+        "mmstar": 75.07,
+        "mmbench_circular": 88.49,
+        "realworldqa": 75.42,
+        "ai2d": 87.53,
+        "chartqa": 87.0,
+        "mathvista": 82.2,
+        "pope_acc": 90.09,
+        "hallusionbench_aacc": 72.56,
+        "cvbench": 87.65
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.3,
+        "cut_increase": 0.0033,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "6c62b2c4001e4e628950574aee8e4c045493aa70e3b370050bb0459dd7e7e574",
+        "adapter_model.safetensors": "92e8d4aa299bae67d121b7077edd652d9b31e1011d511cfdfcc4214ed3e0a4c6",
+        "size_bytes": 116429688
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_grounded_bank_s44",
+      "description": "Stage-1 Grounded Bank (seed 44)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "pd_ev_guard_s44_step600",
+      "avg11": 80.69,
+      "per_benchmark": {
+        "mmmu": 70.0,
+        "aokvqa": 66.64,
+        "mmstar": 76.33,
+        "mmbench_circular": 89.0,
+        "realworldqa": 76.73,
+        "ai2d": 87.95,
+        "chartqa": 87.32,
+        "mathvista": 81.6,
+        "pope_acc": 90.39,
+        "hallusionbench_aacc": 73.4,
+        "cvbench": 88.18
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.3,
+        "cut_increase": 0.0,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "5f157b6f92321fe37b440808ca0ee6f864a2647c36540f308a0f2c1befcec789",
+        "adapter_model.safetensors": "e145a80cf279414b45900207d9fd085c5ce86287833366e17d186dba7efe9bed",
+        "size_bytes": 116429688
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_zero_tool_v3_s42",
+      "description": "Zero-Tool Programmatic Joint RL V3 (seed 42; zero perception tools)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "v3_unsup_s42_step100",
+      "avg11": 80.22,
+      "per_benchmark": {
+        "mmmu": 72.78,
+        "aokvqa": 63.01,
+        "mmstar": 77.6,
+        "mmbench_circular": 90.03,
+        "realworldqa": 75.56,
+        "ai2d": 88.05,
+        "chartqa": 77.48,
+        "mathvista": 84.1,
+        "pope_acc": 89.81,
+        "hallusionbench_aacc": 75.29,
+        "cvbench": 88.7
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1917,
+        "cut_increase": -0.0792,
+        "by_family_gain": {
+          "prog_chart": 0.3375,
+          "sci_diagram_geom": 0.15,
+          "visual_verify": 0.0875
+        },
+        "pin_spec_sha256": "9579c4696ba5062562dc46e48a3d37f41844b0f069bc7034f5d4d732b3e5bacf",
+        "pin_bank_sha256": "4b5c8cf1c194bd8a48ba9caaf500dd22fe82e7a80d4591a0be20c585971a4bc6",
+        "cap": 512
+      },
+      "files": {
+        "adapter_config.json": "1794b3242abe9e4ab9d50d4728e811a8afd62221ace34dbe537570cf4b96ec08",
+        "adapter_model.safetensors": "1c9d931b6d1fbcb149870a13f2a3a26f27c292c43dd5d811911cd30494a0a939",
+        "size_bytes": 323219128
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_zero_tool_v3_s43",
+      "description": "Zero-Tool Programmatic Joint RL V3 (seed 43; zero perception tools, 80.72 avg11)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "v3_unsup_s43_step100",
+      "avg11": 80.72,
+      "per_benchmark": {
+        "mmmu": 70.89,
+        "aokvqa": 67.44,
+        "mmstar": 76.93,
+        "mmbench_circular": 89.09,
+        "realworldqa": 73.59,
+        "ai2d": 88.44,
+        "chartqa": 86.6,
+        "mathvista": 83.4,
+        "pope_acc": 90.13,
+        "hallusionbench_aacc": 72.87,
+        "cvbench": 88.55
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.0917,
+        "cut_increase": -0.0792,
+        "by_family_gain": {
+          "prog_chart": 0.0125,
+          "sci_diagram_geom": 0.1625,
+          "visual_verify": 0.1
+        },
+        "pin_spec_sha256": "9579c4696ba5062562dc46e48a3d37f41844b0f069bc7034f5d4d732b3e5bacf",
+        "pin_bank_sha256": "4b5c8cf1c194bd8a48ba9caaf500dd22fe82e7a80d4591a0be20c585971a4bc6",
+        "cap": 512
+      },
+      "files": {
+        "adapter_config.json": "687b9608cd3a7338f344bdcfef35e76dd0638f43a3278427c5ec21741ced15a0",
+        "adapter_model.safetensors": "52a1bc16ed584e6a3df7e3eb77aceab72bb466da41dfc8319ed37c9eb4ccec10",
+        "size_bytes": 323219128
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_joint_v4_learned_s42",
+      "description": "Online Joint Proposer-Solver RL V4 Learned Proposer (seed 42)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "v4_learned_s42_step80",
+      "avg11": 80.23,
+      "per_benchmark": {
+        "mmmu": 71.22,
+        "aokvqa": 64.06,
+        "mmstar": 75.6,
+        "mmbench_circular": 88.83,
+        "realworldqa": 74.77,
+        "ai2d": 86.95,
+        "chartqa": 86.84,
+        "mathvista": 84.7,
+        "pope_acc": 89.51,
+        "hallusionbench_aacc": 72.56,
+        "cvbench": 87.45
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1125,
+        "cut_increase": -0.0656,
+        "by_family_gain": {
+          "openimages_scene": 0.025,
+          "real_chart": 0.1125,
+          "sci_diagram_geom": 0.125,
+          "visual_verify": 0.1875
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 384
+      },
+      "files": {
+        "adapter_config.json": "712328ffbe82a21d1bfdaddede766c42dd28dbf99563d4d905a3f25cfcf7698e",
+        "adapter_model.safetensors": "15b6b758ca6ca375ead4449a0958721c89cf5e374fbdf3e2ae51d586934b78ef",
+        "size_bytes": 323219128
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_joint_v4_learned_s43",
+      "description": "Online Joint Proposer-Solver RL V4 Learned Proposer (seed 43)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "v4_learned_s43_step80",
+      "avg11": 80.5,
+      "per_benchmark": {
+        "mmmu": 72.22,
+        "aokvqa": 65.71,
+        "mmstar": 75.67,
+        "mmbench_circular": 88.32,
+        "realworldqa": 74.77,
+        "ai2d": 88.02,
+        "chartqa": 85.0,
+        "mathvista": 83.8,
+        "pope_acc": 89.08,
+        "hallusionbench_aacc": 74.34,
+        "cvbench": 88.54
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1031,
+        "cut_increase": -0.0625,
+        "by_family_gain": {
+          "openimages_scene": 0.0125,
+          "real_chart": 0.1,
+          "sci_diagram_geom": 0.1625,
+          "visual_verify": 0.1375
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 384
+      },
+      "files": {
+        "adapter_config.json": "4a5902101ac7fb016b7d292d832965f95055e23a657b2edd3d192aea78a3b0d5",
+        "adapter_model.safetensors": "9d50e9e349981c74555159281958dd8a307bddae2e66d797313e950702f0e77d",
+        "size_bytes": 323219128
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_joint_v4_learned_s44",
+      "description": "Online Joint Proposer-Solver RL V4 Learned Proposer (seed 44)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "v4_learned_s44_step80",
+      "avg11": 80.42,
+      "per_benchmark": {
+        "mmmu": 70.11,
+        "aokvqa": 64.84,
+        "mmstar": 76.67,
+        "mmbench_circular": 88.49,
+        "realworldqa": 75.95,
+        "ai2d": 87.63,
+        "chartqa": 86.68,
+        "mathvista": 83.1,
+        "pope_acc": 89.66,
+        "hallusionbench_aacc": 73.71,
+        "cvbench": 87.74
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1156,
+        "cut_increase": -0.0688,
+        "by_family_gain": {
+          "openimages_scene": 0.0125,
+          "real_chart": 0.1375,
+          "sci_diagram_geom": 0.1875,
+          "visual_verify": 0.125
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 384
+      },
+      "files": {
+        "adapter_config.json": "b9dd34db234e37cba2b1622a6bfa57cbe5ba204a5b46ea91098376d5fd06d6bc",
+        "adapter_model.safetensors": "6845e2996066b9614f791de7ebd6fa37c27d61a4e156340203473becb59b0b63",
+        "size_bytes": 323219128
+      }
+    },
+    {
+      "adapter_id": "qwen3vl_8b_grounded_bank_s42",
+      "description": "Stage-1 Grounded Bank on Qwen3-VL-8B (seed 42)",
+      "backbone": "Qwen3-VL-8B",
+      "hf_base_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "hf_base_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "endpoint_key": "pd3_ev_guard_s42_step600",
+      "avg11": 75.95,
+      "per_benchmark": {
+        "mmmu": 56.44,
+        "aokvqa": 66.05,
+        "mmstar": 67.87,
+        "mmbench_circular": 85.82,
+        "realworldqa": 71.63,
+        "ai2d": 84.42,
+        "chartqa": 85.36,
+        "mathvista": 69.8,
+        "pope_acc": 88.58,
+        "hallusionbench_aacc": 72.56,
+        "cvbench": 86.91
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.16,
+        "cut_increase": 0.0,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "8e579e253c8e5bd41fa211ff963b23b93b29c4ea98f2b039bc4139d116fb78fb",
+        "adapter_model.safetensors": "85a3c8baee1771795402ef2ee59e29bf9cb8daf5cffc48efbd0e45978c0846b7",
+        "size_bytes": 174663064
+      }
+    },
+    {
+      "adapter_id": "qwen3vl_8b_grounded_bank_s43",
+      "description": "Stage-1 Grounded Bank on Qwen3-VL-8B (seed 43)",
+      "backbone": "Qwen3-VL-8B",
+      "hf_base_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "hf_base_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "endpoint_key": "pd3_ev_guard_s43_step600",
+      "avg11": 75.69,
+      "per_benchmark": {
+        "mmmu": 54.44,
+        "aokvqa": 65.8,
+        "mmstar": 66.67,
+        "mmbench_circular": 86.94,
+        "realworldqa": 70.2,
+        "ai2d": 84.2,
+        "chartqa": 84.96,
+        "mathvista": 69.6,
+        "pope_acc": 89.67,
+        "hallusionbench_aacc": 72.03,
+        "cvbench": 88.04
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.11,
+        "cut_increase": 0.0,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "4a39e61ad7e5e7113cb72540b37b5ae0db4c829d88e092aae72d873ff8c6f90a",
+        "adapter_model.safetensors": "72e93346feb8a2b5fcf39fe3e6407c571d8ce7558a531dc4244d90a653177886",
+        "size_bytes": 174663064
+      }
+    },
+    {
+      "adapter_id": "qwen3vl_8b_grounded_bank_s44",
+      "description": "Stage-1 Grounded Bank on Qwen3-VL-8B (seed 44)",
+      "backbone": "Qwen3-VL-8B",
+      "hf_base_model": "Qwen/Qwen3-VL-8B-Instruct",
+      "hf_base_revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "endpoint_key": "pd3_ev_guard_s44_step600",
+      "avg11": 76.39,
+      "per_benchmark": {
+        "mmmu": 58.67,
+        "aokvqa": 65.49,
+        "mmstar": 68.87,
+        "mmbench_circular": 85.57,
+        "realworldqa": 71.63,
+        "ai2d": 84.0,
+        "chartqa": 85.08,
+        "mathvista": 72.4,
+        "pope_acc": 88.94,
+        "hallusionbench_aacc": 72.66,
+        "cvbench": 86.95
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.19,
+        "cut_increase": 0.0,
+        "by_family_gain": {},
+        "pin_spec_sha256": "0cbb4f639061a97911ef33f6349622aa9759ce91ab9f0592ff4ffdcaf9307a0f",
+        "pin_bank_sha256": "48fd635da90c2d4a1a0f208ea9ef7f555a07bda147abecb15c27a6bdd4952fc0",
+        "cap": 1024
+      },
+      "files": {
+        "adapter_config.json": "4c571721c047c30ee7ebcf4c86d8faf1cd67cefcb9ad561b2969f4c1b785d244",
+        "adapter_model.safetensors": "946e6a081bd7078c31dadc0a2d96c83a3af3f25bfba4fb890bde712fb4e69b57",
+        "size_bytes": 174663064
+      }
+    }
+  ]
+}
