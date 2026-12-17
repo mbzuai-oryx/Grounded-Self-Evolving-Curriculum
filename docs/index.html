@@ -94,7 +94,7 @@
 
         <a class="btn btn-blue" href="#video">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          73s Explainer Video
+          Explainer Video
         </a>
 
         <a class="btn btn-outline" href="#bibtex">
@@ -105,13 +105,6 @@
 
       <!-- Explainer Video Showcase -->
       <div id="video" class="video-card">
-        <div class="video-header">
-          <h3>
-            Visual Explainer
-            <span class="video-badge">73s &middot; 1080p &middot; Silent</span>
-          </h3>
-          <a href="static/video/explainer.mp4" download="What-to-Trust-What-to-Learn-Explainer.mp4" style="font-size:0.84rem;font-weight:600;">Download MP4 (6.8 MB) &darr;</a>
-        </div>
         <video
           class="video-frame"
           controls
@@ -196,7 +189,7 @@
             </div>
             <div class="callout">
               <h4>Vote counts cannot certify their own labels</h4>
-              <p>Any score computed solely from vote counts assigns identical confidence to a unanimous error and a unanimous success (tie-aware AUC = 0.5). Hover over the bars to inspect exact unanimous-to-wrong ratios from Table S2.</p>
+              <p>Any score computed solely from vote counts assigns identical confidence to a unanimous error and a unanimous success (tie-aware AUC = 0.5).</p>
               <p>Within Qwen2.5-VL, the unanimous share of wrong majority answers rises sharply with scale, from <strong>41.78%</strong> (3B) to <strong>76.71%</strong> (32B) on POPE, and from <strong>14.55%</strong> to <strong>51.75%</strong> on HallusionBench.</p>
               <div class="callout-stat">
                 <div class="mini-stat">
@@ -338,17 +331,6 @@
 
       <!-- Interactive 4-Step Walkthrough -->
       <div class="stepper" id="method-stepper">
-        <div class="stepper-bar">
-          <div class="stepper-status">
-            <span class="stepper-dot" aria-hidden="true"></span>
-            <span id="stepper-status-text">Looping 4-stage walkthrough &middot; Hover or click any step to inspect</span>
-          </div>
-          <button type="button" class="stepper-toggle" id="stepper-toggle" aria-pressed="false">
-            <span class="toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
-            <span class="toggle-label">Pause</span>
-          </button>
-        </div>
-
         <div class="step-tabs">
           <button type="button" class="step-btn active" data-step="1">
             <div class="step-num">Step 1</div>
@@ -874,7 +856,7 @@
       <div class="section-header">
         <div class="section-eyebrow">Qualitative Showcase</div>
         <h2>Before &amp; After Grounded Training</h2>
-        <p>Representative Qwen3.5-9B predictions across CV-Bench, MMStar, AI2D, and ChartQA (after 5,000 updates, consistent across all six trained runs), including unchanged out-of-grammar and failure cases. Click any image to inspect closely.</p>
+        <p>Representative Qwen3.5-9B predictions across CV-Bench, MMStar, AI2D, and ChartQA (after 5,000 updates, consistent across all six trained runs), including unchanged out-of-grammar and failure cases.</p>
       </div>
 
       <div class="tabs" id="qual-filters">
@@ -1084,7 +1066,6 @@
   <footer class="footer">
     <div class="container">
       <p><strong>What to Trust, What to Learn</strong> &middot; ICLR 2027 &middot; <a href="https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum" target="_blank" rel="noopener">MBZUAI Oryx</a>, Link&ouml;ping University &amp; Aalto University</p>
-      <p>Built as a clean, static GitHub Pages research showcase. Figures and metrics match the ICLR 2027 paper.</p>
     </div>
   </footer>
 
