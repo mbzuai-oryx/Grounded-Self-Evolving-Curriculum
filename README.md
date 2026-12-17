@@ -36,7 +36,7 @@
 ## <img src="https://github.com/user-attachments/assets/1abcf195-ad44-4500-a14b-f1a4bef9b748" width="40" height="40" alt="updates"> Latest Updates
 
 🔥🔥 **[17 Dec 2026]** Our paper is accepted to ICLR 2027.<br>
-<img src="https://github.com/user-attachments/assets/1250abdb-91f4-4bb8-a69b-51e341324b9f"width="40" height="40" /> **[18 Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
+## <img src="https://github.com/user-attachments/assets/1250abdb-91f4-4bb8-a69b-51e341324b9f"width="40" height="40"> **[18 Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
 ⏳ **[18 Dec 2026]** arXiv paper, training and evaluation code, and model checkpoints are released. 
 
 ---
