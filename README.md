@@ -25,11 +25,11 @@
 
 <em><sup>†Corresponding author</sup></em>
 
-<img src="figures/line.png" height="9px">
+<img src="docs/static/images/line.png" height="9px">
 
 <b>If you like our project, please give us a star ⭐ on GitHub for the latest update.</b>
 
-<img src="figures/line.png" height="9px">
+<img src="docs/static/images/line.png" height="9px">
 
 </div>
 
