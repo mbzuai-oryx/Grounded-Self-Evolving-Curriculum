@@ -237,7 +237,7 @@ This project is licensed under the [NAME] license. See the [LICENSE](LICENSE) fi
 ---
 
 <p align="center">
-  <a href="https://www.ival-mbzuai.net"><img src="figures/IVAL_logo.png" width="18%" alt="IVAL"></a> &nbsp;
-  <a href="https://github.com/mbzuai-oryx"><img src="figures/Oryx_logo.jpeg" width="10%" alt="Oryx"></a> &nbsp;
-  <a href="https://mbzuai.ac.ae"><img src="figures/MBZUAI_Logo_EN_Blue_CMYK.jpg" width="30%" alt="MBZUAI"></a>
+  <a href="https://www.ival-mbzuai.net"><img src="docs/static/images/IVAL_logo.png" width="18%" alt="IVAL"></a> &nbsp;
+  <a href="https://github.com/mbzuai-oryx"><img src="docs/static/images/Oryx_logo.jpeg" width="10%" alt="Oryx"></a> &nbsp;
+  <a href="https://mbzuai.ac.ae"><img src="docs/static/images/MBZUAI_Logo_EN_Blue_CMYK.jpg" width="30%" alt="MBZUAI"></a>
 </p>
