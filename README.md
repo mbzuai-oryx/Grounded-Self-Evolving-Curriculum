@@ -299,12 +299,12 @@ glc predict \
 If you find our work useful in your research, please consider citing:
 
 ```bibtex
-@inproceedings{thawkar2027whattotrust,
-  title     = {What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models},
-  author    = {Thawkar, Ritesh and Ghaboura, Sara and Thawakar, Omkar and Khan, Salman and Khan, Fahad Shahbaz and Laaksonen, Jorma and Anwer, Rao Muhammad},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  url       = {https://arxiv.org/abs/2612.29446}
+@article{thawkar2026whattotrust,
+  title   = {What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models},
+  author  = {Thawkar, Ritesh and Ghaboura, Sara and Thawakar, Omkar and Khan, Salman and Khan, Fahad Shahbaz and Laaksonen, Jorma and Anwer, Rao Muhammad},
+  journal = {arXiv preprint arXiv:2612.29446},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.29446}
 }
 ```
 
