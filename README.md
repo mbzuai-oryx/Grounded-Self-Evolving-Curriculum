@@ -15,9 +15,7 @@
 <sup>2</sup>Linköping University &nbsp;&nbsp;
 <sup>3</sup>Aalto University
 
-<!-- When arXiv is live, replace the next badge with:
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-8FB8E8?style=flat&labelColor=5B7DB1)](https://arxiv.org/abs/XXXX.XXXXX) -->
-![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-8FB8E8?style=flat&labelColor=5B7DB1)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.29446-8FB8E8?style=flat&labelColor=5B7DB1)](https://arxiv.org/abs/2612.29446)
 [![Our Page](https://img.shields.io/badge/Visit-Our%20Page-A9CCF0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/)
 [![Video](https://img.shields.io/badge/Watch-Explainer%20Video-B4C3F0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/#video)
 [![GitHub issues](https://img.shields.io/github/issues/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=BBDDF2&labelColor=5B7DB1&label=issues&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/issues)
@@ -37,7 +35,7 @@
 
 🔥🔥 **[17 Dec 2026]** Our paper is accepted to ICLR 2027.<br>
 🔗🌐 **[18 Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
-🔗📄 **[18 Dec 2026]** arXiv paper, training and evaluation code, and model checkpoints are released. 
+🔗📄 **[18 Dec 2026]** [arXiv paper](https://arxiv.org/abs/2612.29446), training and evaluation code, and model checkpoints are released.
 
 ---
 
@@ -306,7 +304,7 @@ If you find our work useful in your research, please consider citing:
   author    = {Thawkar, Ritesh and Ghaboura, Sara and Thawakar, Omkar and Khan, Salman and Khan, Fahad Shahbaz and Laaksonen, Jorma and Anwer, Rao Muhammad},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027},
-  url       = {https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum}
+  url       = {https://arxiv.org/abs/2612.29446}
 }
 ```
 
