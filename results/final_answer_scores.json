@@ -6629,6 +6629,266 @@
         "orig": "runs/v4_eval_20261217/stage1/v4_frozen_s44_step80",
         "long": "runs/v4_eval_20261217/long16k/v4_frozen_s44_step80"
       }
+    },
+    "v4_agree_s42_step80": {
+      "mmmu": 70.89,
+      "aokvqa": 64.37,
+      "realworldqa": 75.03,
+      "cvbench": 88.04,
+      "mmstar": 76.33,
+      "chartqa": 86.08,
+      "ai2d": 87.53,
+      "pope_acc": 89.06,
+      "hallusionbench_aacc": 74.13,
+      "mmbench_circular": 88.83,
+      "mathvista": 83.2,
+      "average_11": 80.32,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 9682,
+        "rerun": 9682,
+        "segment": 27779,
+        "full": 19,
+        "forced_wrong": 18
+      },
+      "sources": {
+        "orig": "runs/v4_eval_20261217/stage1/v4_agree_s42_step80",
+        "long": "runs/v4_eval_20261217/long16k/v4_agree_s42_step80"
+      }
+    },
+    "v4_agree_s43_step80": {
+      "mmmu": 73.33,
+      "aokvqa": 64.37,
+      "realworldqa": 76.47,
+      "cvbench": 88.0,
+      "mmstar": 75.73,
+      "chartqa": 85.92,
+      "ai2d": 86.46,
+      "pope_acc": 89.52,
+      "hallusionbench_aacc": 74.66,
+      "mmbench_circular": 88.4,
+      "mathvista": 84.4,
+      "average_11": 80.66,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 11432,
+        "rerun": 11432,
+        "segment": 27774,
+        "full": 16,
+        "forced_wrong": 26
+      },
+      "sources": {
+        "orig": "runs/v4_eval_20261217/stage1/v4_agree_s43_step80",
+        "long": "runs/v4_eval_20261217/long16k/v4_agree_s43_step80"
+      }
+    },
+    "glc_v4_agree_s42_step80": {
+      "mmmu": 64.33,
+      "aokvqa": 65.36,
+      "realworldqa": 74.25,
+      "cvbench": 87.72,
+      "mmstar": 71.93,
+      "chartqa": 86.68,
+      "ai2d": 86.43,
+      "pope_acc": 87.39,
+      "hallusionbench_aacc": 74.03,
+      "mmbench_circular": 85.4,
+      "mathvista": 72.1,
+      "average_11": 77.78,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 317,
+        "rerun": 317,
+        "segment": 27783,
+        "full": 19,
+        "forced_wrong": 14
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_agree_s42_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_agree_s42_step80"
+      }
+    },
+    "glc_v4_agree_s43_step80": {
+      "mmmu": 72.11,
+      "aokvqa": 66.14,
+      "realworldqa": 75.03,
+      "cvbench": 87.74,
+      "mmstar": 76.27,
+      "chartqa": 85.76,
+      "ai2d": 87.34,
+      "pope_acc": 90.34,
+      "hallusionbench_aacc": 73.5,
+      "mmbench_circular": 88.32,
+      "mathvista": 83.7,
+      "average_11": 80.57,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 11041,
+        "rerun": 11041,
+        "segment": 27774,
+        "full": 15,
+        "forced_wrong": 27
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_agree_s43_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_agree_s43_step80"
+      }
+    },
+    "glc_v4_frozen_s42_step80": {
+      "mmmu": 72.0,
+      "aokvqa": 66.02,
+      "realworldqa": 74.38,
+      "cvbench": 88.6,
+      "mmstar": 76.73,
+      "chartqa": 87.04,
+      "ai2d": 87.73,
+      "pope_acc": 88.64,
+      "hallusionbench_aacc": 74.55,
+      "mmbench_circular": 89.09,
+      "mathvista": 83.7,
+      "average_11": 80.77,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 10874,
+        "rerun": 10874,
+        "segment": 27782,
+        "full": 16,
+        "forced_wrong": 18
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_frozen_s42_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_frozen_s42_step80"
+      }
+    },
+    "glc_v4_frozen_s43_step80": {
+      "mmmu": 71.33,
+      "aokvqa": 66.26,
+      "realworldqa": 74.9,
+      "cvbench": 87.94,
+      "mmstar": 75.33,
+      "chartqa": 87.04,
+      "ai2d": 87.34,
+      "pope_acc": 90.18,
+      "hallusionbench_aacc": 72.98,
+      "mmbench_circular": 88.4,
+      "mathvista": 82.5,
+      "average_11": 80.38,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 6789,
+        "rerun": 6789,
+        "segment": 27768,
+        "full": 25,
+        "forced_wrong": 23
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_frozen_s43_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_frozen_s43_step80"
+      }
+    },
+    "glc_v4_frozen_s44_step80": {
+      "mmmu": 70.67,
+      "aokvqa": 66.7,
+      "realworldqa": 75.69,
+      "cvbench": 88.46,
+      "mmstar": 77.2,
+      "chartqa": 87.08,
+      "ai2d": 87.76,
+      "pope_acc": 89.87,
+      "hallusionbench_aacc": 73.82,
+      "mmbench_circular": 89.52,
+      "mathvista": 85.0,
+      "average_11": 81.07,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 9791,
+        "rerun": 9791,
+        "segment": 27765,
+        "full": 17,
+        "forced_wrong": 34
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_frozen_s44_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_frozen_s44_step80"
+      }
+    },
+    "glc_v4_learned_s42_step80": {
+      "mmmu": 71.33,
+      "aokvqa": 65.8,
+      "realworldqa": 75.42,
+      "cvbench": 87.41,
+      "mmstar": 75.8,
+      "chartqa": 86.84,
+      "ai2d": 88.24,
+      "pope_acc": 89.51,
+      "hallusionbench_aacc": 73.29,
+      "mmbench_circular": 89.18,
+      "mathvista": 83.5,
+      "average_11": 80.57,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 10854,
+        "rerun": 10854,
+        "segment": 27782,
+        "full": 17,
+        "forced_wrong": 17
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_learned_s42_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_learned_s42_step80"
+      }
+    },
+    "glc_v4_learned_s43_step80": {
+      "mmmu": 73.0,
+      "aokvqa": 66.42,
+      "realworldqa": 75.56,
+      "cvbench": 88.06,
+      "mmstar": 76.07,
+      "chartqa": 86.68,
+      "ai2d": 87.95,
+      "pope_acc": 90.24,
+      "hallusionbench_aacc": 74.24,
+      "mmbench_circular": 89.18,
+      "mathvista": 83.3,
+      "average_11": 80.97,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 10933,
+        "rerun": 10933,
+        "segment": 27760,
+        "full": 18,
+        "forced_wrong": 38
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_learned_s43_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_learned_s43_step80"
+      }
+    },
+    "glc_v4_learned_s44_step80": {
+      "mmmu": 70.33,
+      "aokvqa": 65.83,
+      "realworldqa": 75.69,
+      "cvbench": 88.24,
+      "mmstar": 75.53,
+      "chartqa": 87.36,
+      "ai2d": 87.82,
+      "pope_acc": 90.09,
+      "hallusionbench_aacc": 72.87,
+      "mmbench_circular": 89.18,
+      "mathvista": 83.0,
+      "average_11": 80.54,
+      "counts": {
+        "requests": 27816,
+        "cut_at_original_cap": 10707,
+        "rerun": 10707,
+        "segment": 27769,
+        "full": 16,
+        "forced_wrong": 31
+      },
+      "sources": {
+        "orig": "runs/glc_v4_eval_20261217/stage1/glc_v4_learned_s44_step80",
+        "long": "runs/glc_v4_eval_20261217/long16k/glc_v4_learned_s44_step80"
+      }
     }
   }
 }

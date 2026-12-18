@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "gain": 0.0938,
+  "cut_increase": -0.0531,
+  "by_family_gain": {
+    "openimages_scene": -0.0125,
+    "real_chart": 0.075,
+    "sci_diagram_geom": 0.1375,
+    "visual_verify": 0.175
+  },
+  "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+  "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+  "cap": 512
+}

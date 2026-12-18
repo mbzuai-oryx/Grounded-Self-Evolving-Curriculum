@@ -420,6 +420,129 @@
         "adapter_model.safetensors": "946e6a081bd7078c31dadc0a2d96c83a3af3f25bfba4fb890bde712fb4e69b57",
         "size_bytes": 174663064
       }
+    },
+    {
+      "adapter_id": "qwen35_9b_glc_v4_s42",
+      "description": "Two-Stage Consolidated Grounded Learning Curriculum GLC-V4 (seed 42)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "glc_v4_learned_s42_step80",
+      "avg11": 80.57,
+      "per_benchmark": {
+        "mmmu": 71.33,
+        "aokvqa": 65.8,
+        "mmstar": 75.8,
+        "mmbench_circular": 89.18,
+        "realworldqa": 75.42,
+        "ai2d": 88.24,
+        "chartqa": 86.84,
+        "mathvista": 83.5,
+        "pope_acc": 89.51,
+        "hallusionbench_aacc": 73.29,
+        "cvbench": 87.41
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1187,
+        "cut_increase": -0.05,
+        "by_family_gain": {
+          "openimages_scene": 0.0375,
+          "real_chart": 0.125,
+          "sci_diagram_geom": 0.1375,
+          "visual_verify": 0.175
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 512
+      },
+      "files": {
+        "adapter_config.json": "f8bcbfd4023672e89198dbc5d4bb9c587ace1f2f5c1d010393e079b8931bfc77",
+        "adapter_model.safetensors": "af764da360ec73d5d361b5aeb8f7ef4c839c3eb832c238e22bcb83368e44e2ac",
+        "size_bytes": 484798216
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_glc_v4_s43",
+      "description": "Two-Stage Consolidated Grounded Learning Curriculum GLC-V4 (seed 43)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "glc_v4_learned_s43_step80",
+      "avg11": 80.97,
+      "per_benchmark": {
+        "mmmu": 73.0,
+        "aokvqa": 66.42,
+        "mmstar": 76.07,
+        "mmbench_circular": 89.18,
+        "realworldqa": 75.56,
+        "ai2d": 87.95,
+        "chartqa": 86.68,
+        "mathvista": 83.3,
+        "pope_acc": 90.24,
+        "hallusionbench_aacc": 74.24,
+        "cvbench": 88.06
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.0938,
+        "cut_increase": -0.0531,
+        "by_family_gain": {
+          "openimages_scene": -0.0125,
+          "real_chart": 0.075,
+          "sci_diagram_geom": 0.1375,
+          "visual_verify": 0.175
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 512
+      },
+      "files": {
+        "adapter_config.json": "2467bce9ce7977c41455710619951dc3af146c6e8c6a30ed05e6e28fe01b0d30",
+        "adapter_model.safetensors": "f8267da156d3ff179f806af8656c0262766cb92a955240b7de81e1a3ae0de456",
+        "size_bytes": 484798216
+      }
+    },
+    {
+      "adapter_id": "qwen35_9b_glc_v4_s44",
+      "description": "Two-Stage Consolidated Grounded Learning Curriculum GLC-V4 (seed 44)",
+      "backbone": "Qwen3.5-9B",
+      "hf_base_model": "Qwen/Qwen3.5-9B",
+      "hf_base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_key": "glc_v4_learned_s44_step80",
+      "avg11": 80.54,
+      "per_benchmark": {
+        "mmmu": 70.33,
+        "aokvqa": 65.83,
+        "mmstar": 75.53,
+        "mmbench_circular": 89.18,
+        "realworldqa": 75.69,
+        "ai2d": 87.82,
+        "chartqa": 87.36,
+        "mathvista": 83.0,
+        "pope_acc": 90.09,
+        "hallusionbench_aacc": 72.87,
+        "cvbench": 88.24
+      },
+      "learnability_gate": {
+        "passed": true,
+        "gain": 0.1031,
+        "cut_increase": -0.0531,
+        "by_family_gain": {
+          "openimages_scene": 0.0375,
+          "real_chart": 0.1,
+          "sci_diagram_geom": 0.15,
+          "visual_verify": 0.125
+        },
+        "pin_spec_sha256": "fa7f74b51dc1cbeb0bcd2a486ba87e1f1c6588383bab6a8a98a5aa22578c2e8b",
+        "pin_bank_sha256": "1e2dc14558d701413e2303aa1339157d9b5a7f3c61f3aa0e0cceb79bdf1b7dc9",
+        "cap": 512
+      },
+      "files": {
+        "adapter_config.json": "4dc2d3be7bf881bcbb5973e1a7898eb0ecea02f2971c42b358a14352d0bd7517",
+        "adapter_model.safetensors": "b82f73dd0d2111a3b20772e875d3764b891aff3ddf0fc88526492b5a513b5b14",
+        "size_bytes": 484798216
+      }
     }
   ]
 }

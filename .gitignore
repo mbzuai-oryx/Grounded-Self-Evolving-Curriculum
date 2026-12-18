@@ -133,6 +133,7 @@ results/*
 !results/final_answer_scores.json
 !results/paired_tests_20261208.json
 !results/paired_tests_20261215.json
+!results/paired_tests_20261217.json
 
 # Track release manifest, README, and PEFT adapter configs/receipts (large .safetensors go to HF Hub)
 !release/MANIFEST.json
