@@ -17,6 +17,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.29446-8FB8E8?style=flat&labelColor=5B7DB1)](https://arxiv.org/abs/2612.29446)
 [![Our Page](https://img.shields.io/badge/Visit-Our%20Page-A9CCF0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/)
+[![HuggingFace Models](https://img.shields.io/badge/HuggingFace-Models-FFD21E?style=flat&labelColor=5B7DB1)](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum)
 [![Video](https://img.shields.io/badge/Watch-Explainer%20Video-B4C3F0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/#video)
 [![GitHub issues](https://img.shields.io/github/issues/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=BBDDF2&labelColor=5B7DB1&label=issues&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/issues)
 [![GitHub stars](https://img.shields.io/github/stars/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=CFE5F8&labelColor=5B7DB1&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/stargazers)
@@ -35,7 +36,7 @@
 
 🔥🔥 **[17 Dec 2026]** Our paper is accepted to ICLR 2027.<br>
 🔗🌐 **[18 Dec 2026]** The [project page](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/) and explainer video are live.<br>
-🔗📄 **[18 Dec 2026]** [arXiv paper](https://arxiv.org/abs/2612.29446), training and evaluation code, and model checkpoints are released.
+🔗📄 **[18 Dec 2026]** [arXiv paper](https://arxiv.org/abs/2612.29446), training and evaluation code, and [HuggingFace model checkpoints](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum) are released.
 
 ---
 
@@ -217,14 +218,35 @@ python3 -m unittest discover -s tests -p "test_*.py" -v
 glc list-adapters
 ```
 
-**Standalone Python Inference** (only the Solver LoRA adapter runs at test time — zero external detectors or OCR):
+**Standalone Python Inference** (only the Solver LoRA adapter runs at test time — zero external detectors or OCR). Pretrained gate-verified adapters are hosted on [HuggingFace Hub (`Ritesh-hf/Grounded-Self-Evolving-Curriculum`)](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum):
+
+```python
+import torch
+from PIL import Image
+from transformers import AutoProcessor, AutoModelForImageTextToText
+from peft import PeftModel
+
+base_id = "Qwen/Qwen3.5-9B"
+processor = AutoProcessor.from_pretrained(base_id)
+base_model = AutoModelForImageTextToText.from_pretrained(
+    base_id, dtype=torch.bfloat16, device_map="auto"
+)
+model = PeftModel.from_pretrained(
+    base_model,
+    "Ritesh-hf/Grounded-Self-Evolving-Curriculum",
+    subfolder="adapters/qwen35_9b_glc_v4_s43",
+)
+model.eval()
+```
+
+Or using the local `glc` CLI / Python wrapper:
 
 ```python
 from glc import GroundedVLM
 
 vlm = GroundedVLM(
     base_model="Qwen/Qwen3.5-9B",
-    adapter_path="release/adapters/qwen35_9b_joint_v4_learned_s43",
+    adapter_path="release/adapters/qwen35_9b_glc_v4_s43",
     device="cuda:0",
     dtype="bfloat16",
 )
@@ -240,7 +262,7 @@ Or from the command line:
 ```bash
 glc predict \
   --base Qwen/Qwen3.5-9B \
-  --adapter release/adapters/qwen35_9b_joint_v4_learned_s43 \
+  --adapter release/adapters/qwen35_9b_glc_v4_s43 \
   --image docs/static/images/qual/chartqa_1165.jpg \
   --question "What is the difference between the two highest bars?"
 ```
