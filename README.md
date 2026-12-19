@@ -17,7 +17,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.29446-8FB8E8?style=flat&labelColor=5B7DB1)](https://arxiv.org/abs/2612.29446)
 [![Our Page](https://img.shields.io/badge/Visit-Our%20Page-A9CCF0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/)
-[![HuggingFace Models](https://img.shields.io/badge/HuggingFace-Models-FFD21E?style=flat&labelColor=5B7DB1)](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum)
+[![HuggingFace Models](https://img.shields.io/badge/HuggingFace-Models-FFD21E?style=flat&logo=huggingface&logoColor=FFD21E&labelColor=5B7DB1)](https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum)
 [![Video](https://img.shields.io/badge/Watch-Explainer%20Video-B4C3F0?style=flat&labelColor=5B7DB1)](https://mbzuai-oryx.github.io/Grounded-Self-Evolving-Curriculum/#video)
 [![GitHub issues](https://img.shields.io/github/issues/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=BBDDF2&labelColor=5B7DB1&label=issues&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/issues)
 [![GitHub stars](https://img.shields.io/github/stars/mbzuai-oryx/Grounded-Self-Evolving-Curriculum?color=CFE5F8&labelColor=5B7DB1&style=flat)](https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum/stargazers)
