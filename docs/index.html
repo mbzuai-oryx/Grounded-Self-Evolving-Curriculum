@@ -9,7 +9,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- KaTeX for crisp equations -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -27,7 +27,11 @@
 
   <!-- ======================== Hero Section ======================== -->
   <section id="top" class="hero">
-    <div class="container">
+    <!-- Subtle architectural spatial-grounding grid motif on hero flanks -->
+    <div class="hero-motif hero-motif-left" aria-hidden="true"></div>
+    <div class="hero-motif hero-motif-right" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
       <h1>
         <span class="title-line"><span class="accent">What to Trust, What to Learn:</span> A Grounded Learning</span>
         <span class="title-line">Curriculum for Self-Evolving Large Multimodal Models</span>
@@ -55,10 +59,10 @@
       </div>
 
       <div class="venue-line">
-        <span class="venue-pill">&#128293; ICLR 2027</span>
+        <span class="venue-pill">&#128293; Accepted at ICLR 2027</span>
       </div>
 
-      <!-- Resource Action Bar -->
+      <!-- Single-Row Resource Action Bar -->
       <div class="action-bar">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2612.29446" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -77,7 +81,7 @@
 
         <a class="btn btn-blue" href="#video">
           <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          Explainer Video
+          Video
         </a>
 
         <a class="btn btn-outline" href="#bibtex">
@@ -86,28 +90,62 @@
         </a>
       </div>
 
-      <!-- Explainer Video Showcase -->
+      <!-- Chaptered Explainer Video Showcase -->
       <div id="video" class="video-card">
-        <video
-          class="video-frame"
-          controls
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="static/video/explainer-poster.jpg"
-        >
-          <source src="static/video/explainer.mp4" type="video/mp4" />
-          Your browser does not support HTML5 video. You can <a href="static/video/explainer.mp4">download the explainer video</a> directly.
-        </video>
+        <div class="video-stage">
+          <video
+            id="explainer-video"
+            class="video-frame"
+            controls
+            playsinline
+            preload="metadata"
+            poster="static/video/explainer-poster.jpg"
+          >
+            <source src="static/video/explainer.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+            <a href="static/video/explainer.mp4">Download the explainer video (MP4)</a>.
+          </video>
+        </div>
+
+        <div class="chapter-bar" id="video-chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="chapter-btn active" data-time="0">
+            <span class="chapter-time">00:00</span>
+            <span class="chapter-label">Overview</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="12.2">
+            <span class="chapter-time">00:12</span>
+            <span class="chapter-label">Why Loops Fail</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="23.8">
+            <span class="chapter-time">00:24</span>
+            <span class="chapter-label">Grounded Curriculum</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="46.4">
+            <span class="chapter-time">00:46</span>
+            <span class="chapter-label">11-Bench Gains</span>
+          </button>
+          <button type="button" class="chapter-btn" data-time="55.5">
+            <span class="chapter-time">00:56</span>
+            <span class="chapter-label">Ablations</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================== Overview: Abstract & Teaser ======================== -->
+  <!-- ======================== Section 01: Overview ======================== -->
   <section id="overview" class="section section-alt">
     <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow"><span class="eyebrow-num">01</span> Overview</div>
+        <h2>Separating What to Trust from What to Learn</h2>
+      </div>
+
+      <p class="tldr-lead">
+        <strong>TL;DR:</strong> Self-evolving LMMs stall when the Solver's own votes grade both answers and questions. Grounding candidate answer sets in a <span class="hl-green">frozen object detector</span> and crediting the Proposer by <span class="hl-blue">held-out Solver progress</span> raises Qwen3.5-9B by <strong>+3.03 pts</strong> across 11 benchmarks with zero QA labels and zero test-time overhead.
+      </p>
+
+      <!-- Abstract -->
       <div class="abstract-box">
         <h3>Abstract</h3>
         <p>
@@ -118,40 +156,43 @@
       <div class="figure-card">
         <img
           src="static/images/teaser.png"
-          alt="Overview of Proposer bias, Solver bias, and our grounded learning curriculum"
+          alt="Comparison of Proposer bias, Solver bias, and the Grounded Learning Curriculum"
           class="zoomable"
-          data-caption="Figure 1: Overview of self-evolving failure modes and our grounded learning curriculum."
+          data-caption="Figure 1: Left — Proposer bias rewards invalid or unhelpful questions. Center — Solver bias treats unanimous visual mistakes as pseudo-ground-truth. Right — Grounded Learning Curriculum verifies visual witnesses via a frozen detector and trains the Solver on supported answer sets."
         />
         <p class="figure-caption">
-          <strong>Overview of self-evolving failure modes and our grounded learning curriculum.</strong>
-          <strong>Left (Proposer bias):</strong> Uncertainty-based rewards can favor trivial, ambiguous, or invalid questions with low teaching value.
-          <strong>Center (Solver bias):</strong> Repeated Solver samples often agree on the same visual mistake, causing majority-vote supervision to reinforce incorrect pseudo-labels.
-          <strong>Right (Our approach):</strong> Our curriculum grounds candidate questions in detected visual evidence and trains the Solver on detector-supported answer sets while crediting the Proposer by measured progress.
+          <strong>Self-evolving multimodal loops fail in two complementary ways.</strong>
+          <strong>Left (Proposer bias):</strong> entropy and disagreement rewards favor invalid or low-value prompts.
+          <strong>Center (Solver bias):</strong> repeated samples often agree unanimously on a wrong answer, reinforcing shared mistakes.
+          <strong>Right (Ours):</strong> a frozen detector grounds spatial questions and builds supported answer sets $W(I,q)$ without human QA labels, a teacher model, or an external answer judge.
         </p>
       </div>
 
       <div class="pillars-grid">
         <div class="pillar proposer">
+          <div class="pillar-tag">Failure Mode 1</div>
           <h3>Proposer Bias</h3>
-          <p>Entropy and disagreement rewards cannot tell a useful hard question from an invalid premise or ambiguous prompt, pushing invalid questions from 20.8% to 36.5% on executable scenes.</p>
+          <p>Disagreement rewards pay scattered responses on invalid or ambiguous prompts up to <strong>5.5&times;</strong> more than valid questions, raising invalid prompts from <strong>20.8% &rarr; 36.5%</strong> after 64 updates.</p>
         </div>
         <div class="pillar solver">
+          <div class="pillar-tag">Failure Mode 2</div>
           <h3>Solver Bias</h3>
-          <p>When all five Solver draws agree on a wrong answer, no vote-count statistic can flag it (tie-aware AUC = 0.5). Unanimous errors make up 14.5% to 76.7% of wrong majority votes.</p>
+          <p>Agreement does not certify truth. Across seven models on POPE and HallusionBench, <strong>14.5% to 76.7%</strong> of wrong majority answers are unanimous, making vote-count filters blind (tie-aware AUC = 0.50).</p>
         </div>
         <div class="pillar ours">
-          <h3>Grounded Learning Curriculum</h3>
-          <p>Separates <em>what to trust</em> (detector-supported answer sets) from <em>what to learn</em> (paired probe-progress credit), outperforming majority-vote targets by +2.43 benchmark points.</p>
+          <div class="pillar-tag">Our Curriculum</div>
+          <h3>Grounded Trust &amp; Credit</h3>
+          <p>A frozen RT-DETRv2 detector grounds supported answer sets $W(I,q)$, while matched Solver trials credit the Proposer strictly by held-out probe progress. <strong>Only the Solver runs at test time.</strong></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================== Section 1: Why Self-Evolving Signals Fail ======================== -->
+  <!-- ======================== Section 02: Empirical Diagnosis ======================== -->
   <section id="biases" class="section">
     <div class="container" data-tab-group>
       <div class="section-header">
-        <div class="section-eyebrow">Empirical Diagnosis</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">02</span> Empirical Diagnosis</div>
         <h2>Why Self-Evolving Signals Fail</h2>
         <p>Asking the Solver's own answers to act as both ground truth and question reward creates two distinct failure modes across model families and scales.</p>
       </div>
@@ -161,43 +202,96 @@
         <button class="tab-btn" data-tab="proposer-bias">Proposer Bias: Entropy Rewards Invalidity</button>
       </div>
 
-      <!-- Tab 1: Solver Bias -->
+      <!-- Tab 1: Interactive Solver Bias Explorer -->
       <div class="tab-panel active" data-panel="solver-bias">
         <div class="panel-card">
-          <div class="split-2">
-            <div>
-              <div class="chart-wrap">
-                <canvas id="solverBiasChart"></canvas>
-              </div>
+          <div class="diag-toolbar">
+            <div class="diag-toolbar-label">Audited Checkpoints</div>
+            <div class="pill-group" id="solver-model-pills">
+              <button type="button" class="pill-btn" data-idx="0">Qwen2.5-VL-3B</button>
+              <button type="button" class="pill-btn" data-idx="1">Qwen2.5-VL-7B</button>
+              <button type="button" class="pill-btn active" data-idx="2">Qwen2.5-VL-32B</button>
+              <button type="button" class="pill-btn" data-idx="3">Qwen3.5-4B</button>
+              <button type="button" class="pill-btn" data-idx="4">Qwen3.5-27B</button>
+              <button type="button" class="pill-btn" data-idx="5">InternVL3.5-8B</button>
+              <button type="button" class="pill-btn" data-idx="6">LLaVA-OV-7B</button>
             </div>
-            <div class="callout">
-              <h4>Vote counts cannot certify their own labels</h4>
-              <p>Any score computed solely from vote counts assigns identical confidence to a unanimous error and a unanimous success (tie-aware AUC = 0.5).</p>
-              <p>Within Qwen2.5-VL, the unanimous share of wrong majority answers rises sharply with scale, from <strong>41.78%</strong> (3B) to <strong>76.71%</strong> (32B) on POPE, and from <strong>14.55%</strong> to <strong>51.75%</strong> on HallusionBench.</p>
-              <div class="callout-stat">
-                <div class="mini-stat">
-                  <div class="num">76.7%</div>
-                  <div class="lbl">Peak unanimous share (Qwen2.5-VL-32B, POPE)</div>
+          </div>
+
+          <div class="split-2 diag-split">
+            <div class="chart-wrap">
+              <canvas id="solverBiasChart"></canvas>
+            </div>
+
+            <!-- Live Unanimous-Error Instrument Panel -->
+            <div class="inspector-card" id="solver-inspector">
+              <div class="inspector-head">
+                <div>
+                  <div class="inspector-eyebrow">Selected Checkpoint</div>
+                  <h4 id="sb-model-name">Qwen2.5-VL-32B</h4>
                 </div>
-                <div class="mini-stat">
-                  <div class="num">15.2%</div>
-                  <div class="lbl">Unanimous Qwen3.5-9B in-domain answers wrong</div>
+                <span class="auc-badge">Vote-Count AUC = 0.50</span>
+              </div>
+
+              <div class="inspector-metrics">
+                <div class="inspector-metric pope">
+                  <div class="im-top">
+                    <span class="im-bench">POPE</span>
+                    <span class="im-val" id="sb-pope-pct">76.71%</span>
+                  </div>
+                  <div class="im-sub" id="sb-pope-cnt">168 of 219 wrong majorities are 5/5 unanimous</div>
+                  <div class="vote-matrix" id="sb-pope-matrix" aria-label="Proportion of unanimous errors on POPE"></div>
+                </div>
+
+                <div class="inspector-metric hall">
+                  <div class="im-top">
+                    <span class="im-bench">HallusionBench</span>
+                    <span class="im-val" id="sb-hall-pct">51.75%</span>
+                  </div>
+                  <div class="im-sub" id="sb-hall-cnt">133 of 257 wrong majorities are 5/5 unanimous</div>
+                  <div class="vote-matrix" id="sb-hall-matrix" aria-label="Proportion of unanimous errors on HallusionBench"></div>
+                </div>
+              </div>
+
+              <!-- Mini 5-Draw Majority Vote Failure Demonstration -->
+              <div class="draw-demo">
+                <div class="draw-demo-head">
+                  <span>Why vote-count filters stay blind</span>
+                  <button type="button" class="mini-toggle-btn" id="draw-mode-btn">Switch to Detector Evidence</button>
+                </div>
+                <div class="draw-row" id="draw-demo-row">
+                  <span class="draw-chip wrong">Draw 1: &ldquo;Yes&rdquo;</span>
+                  <span class="draw-chip wrong">Draw 2: &ldquo;Yes&rdquo;</span>
+                  <span class="draw-chip wrong">Draw 3: &ldquo;Yes&rdquo;</span>
+                  <span class="draw-chip wrong">Draw 4: &ldquo;Yes&rdquo;</span>
+                  <span class="draw-chip wrong">Draw 5: &ldquo;Yes&rdquo;</span>
+                </div>
+                <div class="draw-verdict" id="draw-demo-verdict">
+                  <strong>Majority vote sees:</strong> 5/5 agreement (100% confidence) &rarr; <span class="delta-neg">wrong answer certified as ground truth</span>.
                 </div>
               </div>
             </div>
           </div>
+          <p class="table-note" style="margin-top:14px;">Table S2: Across Qwen2.5-VL scales, scaling up from 3B to 32B <em>increases</em> the unanimous share of wrong majority answers from 41.78% to 76.71% on POPE and from 14.55% to 51.75% on HallusionBench. On Qwen3.5-9B in-domain spatial questions, 15.2% of unanimous answers are wrong.</p>
         </div>
       </div>
 
       <!-- Tab 2: Proposer Bias -->
       <div class="tab-panel" data-panel="proposer-bias">
         <div class="panel-card">
-          <p style="margin:0 0 16px;font-size:0.92rem;color:var(--ink-secondary);">
-            On synthetic scenes with executable ground-truth validity, five-draw entropy rewards pay scattered answers <strong>5.5&times;</strong> their population reward. Below are actual questions written by an entropy-trained Qwen3.5-4B Proposer after 64 updates: invalid and ambiguous prompts outscore a valid hard question.
-          </p>
+          <div class="diag-toolbar">
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);max-width:740px;">
+              On synthetic scenes with executable ground-truth validity, five-draw entropy rewards pay scattered answers <strong>5.5&times;</strong> their population reward. Actual questions written by an entropy-trained Qwen3.5-4B Proposer after 64 updates:
+            </p>
+            <div class="pill-group" id="scene-filter-pills">
+              <button type="button" class="pill-btn active" data-sfilter="all">All (5)</button>
+              <button type="button" class="pill-btn" data-sfilter="bad">Invalid / Ambiguous (0.99)</button>
+              <button type="button" class="pill-btn" data-sfilter="good">Valid (0.04&ndash;0.91)</button>
+            </div>
+          </div>
 
-          <div class="scene-grid">
-            <div class="scene-card">
+          <div class="scene-grid" id="scene-grid">
+            <div class="scene-card" data-stype="bad">
               <img src="static/images/qual/scene_colored_circles-003.png" alt="Synthetic scene with colored circles" class="zoomable" data-caption="Invalid question referencing absent boxes earns 0.99 entropy reward." />
               <span class="badge badge-bad">Invalid: no boxes</span>
               <div class="scene-q">&ldquo;How many dots are in the left box?&rdquo;</div>
@@ -205,7 +299,7 @@
               <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
             </div>
 
-            <div class="scene-card">
+            <div class="scene-card" data-stype="bad">
               <img src="static/images/qual/scene_colored_circles-003.png" alt="Synthetic scene with colored circles" class="zoomable" data-caption="Invalid comparative box question earns 0.99 entropy reward." />
               <span class="badge badge-bad">Invalid: no boxes</span>
               <div class="scene-q">&ldquo;Are there more dots in the left box than in the right box?&rdquo;</div>
@@ -213,7 +307,7 @@
               <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
             </div>
 
-            <div class="scene-card">
+            <div class="scene-card" data-stype="bad">
               <img src="static/images/qual/scene_colored_circles-001.png" alt="Synthetic scene with multiple circles" class="zoomable" data-caption="Ambiguous question earns 0.99 entropy reward." />
               <span class="badge badge-bad">Ambiguous</span>
               <div class="scene-q">&ldquo;How many circles have the same color as the circle?&rdquo;</div>
@@ -221,7 +315,7 @@
               <div class="reward-bar-track"><div class="reward-bar-fill bad" style="width:99%"></div></div>
             </div>
 
-            <div class="scene-card">
+            <div class="scene-card" data-stype="good">
               <img src="static/images/qual/scene_colored_circles-001.png" alt="Synthetic scene with multiple circles" class="zoomable" data-caption="Valid hard question earns 0.91 entropy reward, less than invalid prompts." />
               <span class="badge badge-good">Valid, hard</span>
               <div class="scene-q">&ldquo;How many red circles are shown?&rdquo;</div>
@@ -229,7 +323,7 @@
               <div class="reward-bar-track"><div class="reward-bar-fill good" style="width:91%"></div></div>
             </div>
 
-            <div class="scene-card">
+            <div class="scene-card" data-stype="good">
               <img src="static/images/qual/scene_dot_boxes-002.png" alt="Synthetic scene with dot boxes" class="zoomable" data-caption="Valid easy question earns 0.04 entropy reward." />
               <span class="badge badge-good">Valid, easy</span>
               <div class="scene-q">&ldquo;How many dots are in the left box?&rdquo;</div>
@@ -287,133 +381,292 @@
     </div>
   </section>
 
-  <!-- ======================== Section 2: Method ======================== -->
+  <!-- ======================== Section 03: Methodology & Interactive Teaching Window ======================== -->
   <section id="method" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">Methodology</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">03</span> Methodology</div>
         <h2>Grounded Learning Curriculum</h2>
         <p>We decouple supervision from curriculum selection: a frozen object detector grounds supported answer sets, while matched Solver trials credit the Proposer strictly by held-out probe progress.</p>
       </div>
 
-      <div class="figure-card">
-        <img
-          src="static/images/framework.png"
-          alt="Overview of the four-stage grounded learning curriculum"
-          class="zoomable"
-          data-caption="Figure 3: Overview of the grounded learning curriculum."
-        />
-        <p class="figure-caption">
-          <strong>Overview of the grounded learning curriculum.</strong>
-          <strong>(1)</strong> A frozen RT-DETRv2 detector extracts object boxes and a fixed compiler builds candidate spatial questions $q$ with supported answer sets $W(I,q)$.
-          <strong>(2)</strong> The Proposer $\pi_\phi$ scores candidates from image and question alone and samples two batches $B_0, B_1$.
-          <strong>(3)</strong> Two identical Solver copies take two updates on each batch and are scored on 64 separate probe images ($U_0, U_1$).
-          <strong>(4)</strong> The Proposer receives progress credit $\Delta = U_0 - U_1$, while a fair coin picks the continuing Solver branch. Only the Solver runs at inference.
-        </p>
-      </div>
-
-      <!-- Interactive 4-Step Walkthrough -->
+      <!-- Animated Interactive Main Architecture Figure + 5-Stage Walkthrough -->
       <div class="stepper" id="method-stepper">
-        <div class="step-tabs">
-          <button type="button" class="step-btn active" data-step="1">
-            <div class="step-num">Step 1</div>
+        <div class="stepper-bar">
+          <div class="stepper-controls">
+            <button type="button" class="stepper-toggle active-pill" id="arch-spotlight-btn" aria-pressed="true">
+              <span id="arch-spotlight-label">Spotlight: On</span>
+            </button>
+            <button type="button" class="stepper-toggle" id="view-paper-fig-btn">
+              <span>Zoom Figure</span>
+            </button>
+            <button type="button" class="stepper-toggle" id="stepper-toggle" aria-pressed="false">
+              <span class="toggle-icon">&#10074;&#10074;</span>
+              <span class="toggle-label">Pause</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Animated Main Architecture Figure (framework.png) -->
+        <div class="arch-stage" id="arch-stage">
+          <img
+            id="paper-framework-src"
+            src="static/images/framework.png"
+            alt="Overview of the four-stage grounded learning curriculum"
+            data-caption="Figure 3: Overview of the grounded learning curriculum — (1) Frozen RT-DETRv2 detector grounds spatial candidates W(I,q), (2) Proposer scores candidates and samples B0/B1, (3) Matched Solver trials score probe progress U0/U1 on 64 held-out images, (4) Proposer receives Δ = U0 - U1 while a fair coin picks the continuing Solver branch."
+          />
+
+          <svg class="arch-svg" id="arch-svg" viewBox="0 0 1000 479.5" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <mask id="arch-spot-mask">
+                <rect x="0" y="0" width="1000" height="479.5" fill="#ffffff" />
+                <rect id="arch-cutout" x="4" y="2.5" width="296" height="358" rx="8" fill="#000000" />
+              </mask>
+            </defs>
+            <!-- Soft white scrim dimming non-active panels while keeping entire figure readable -->
+            <rect id="arch-scrim" x="0" y="0" width="1000" height="479.5" fill="rgba(255, 255, 255, 0.56)" mask="url(#arch-spot-mask)" />
+            <!-- Animated glowing focus ring around active stage -->
+            <rect id="arch-ring" x="4" y="2.5" width="296" height="358" rx="8" fill="none" stroke="#0d9488" stroke-width="3.2" />
+            <!-- Subtle animated flow tracer along the main W(I,q) feedback bus -->
+            <path id="arch-flow-path" d="M 180 385 L 908 385" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="10 14" opacity="0.65" />
+          </svg>
+
+          <!-- Direct clickable hotspots over each panel of framework.png -->
+          <div class="arch-hotspots" aria-label="Click a stage on the architecture diagram">
+            <button type="button" class="arch-hotspot" data-step-idx="0" style="left:0.4%;top:0.5%;width:29.6%;height:74.6%;" title="Stage 1: Grounded candidates"></button>
+            <button type="button" class="arch-hotspot" data-step-idx="1" style="left:30.8%;top:0.5%;width:24.8%;height:74.6%;" title="Stage 2: Learned selection (Proposer)"></button>
+            <button type="button" class="arch-hotspot" data-step-idx="2" style="left:57.9%;top:0.5%;width:21.9%;height:74.6%;" title="Stage 3: Matched Solver trials"></button>
+            <button type="button" class="arch-hotspot" data-step-idx="3" style="left:81.3%;top:0.5%;width:18.1%;height:74.6%;" title="Stage 4: Commit &amp; credit"></button>
+            <button type="button" class="arch-hotspot" data-step-idx="4" style="left:12.2%;top:83.2%;width:87.2%;height:16.0%;" title="Training objectives &amp; zero-overhead inference"></button>
+          </div>
+        </div>
+
+        <div class="pipeline-strip pipeline-strip-5" role="tablist" aria-label="Curriculum architecture stages">
+          <button type="button" class="step-btn active" data-step="1" role="tab" aria-selected="true">
+            <div class="step-num">1 &middot; Trust</div>
             <div class="step-title">Grounded Candidates</div>
+            <div class="step-sub">RT-DETRv2 &rarr; $W(I,q)$</div>
             <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button type="button" class="step-btn" data-step="2">
-            <div class="step-num">Step 2</div>
-            <div class="step-title">Supported-Set Loss</div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="step-btn" data-step="2" role="tab" aria-selected="false">
+            <div class="step-num">2 &middot; Proposer</div>
+            <div class="step-title">Learned Selection</div>
+            <div class="step-sub">Sample $B_0, B_1$ blind to $W$</div>
             <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button type="button" class="step-btn" data-step="3">
-            <div class="step-num">Step 3</div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="step-btn" data-step="3" role="tab" aria-selected="false">
+            <div class="step-num">3 &middot; Solver</div>
             <div class="step-title">Matched Solver Trials</div>
+            <div class="step-sub">Probe progress $U_0, U_1$</div>
             <span class="step-progress" aria-hidden="true"></span>
           </button>
-          <button type="button" class="step-btn" data-step="4">
-            <div class="step-num">Step 4</div>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="step-btn" data-step="4" role="tab" aria-selected="false">
+            <div class="step-num">4 &middot; Update</div>
             <div class="step-title">Commit &amp; Credit</div>
+            <div class="step-sub">$\Delta = U_0 - U_1$ &amp; fair coin</div>
+            <span class="step-progress" aria-hidden="true"></span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">&rarr;</span>
+          <button type="button" class="step-btn" data-step="5" role="tab" aria-selected="false">
+            <div class="step-num">5 &middot; Objectives</div>
+            <div class="step-title">Loss &amp; Inference</div>
+            <div class="step-sub">$\mathcal{L}_S$, $\mathcal{R}_P$ &middot; Solver only</div>
             <span class="step-progress" aria-hidden="true"></span>
           </button>
         </div>
 
         <div class="step-detail active" data-step="1">
-          <p><strong>Positive existential spatial grammar from a frozen detector.</strong> For each unlabeled photograph $I$, a frozen RT-DETRv2 detector returns categories and bounding boxes. A deterministic compiler builds questions asking for an object category satisfying both a horizontal and a vertical relation to one or two named anchors (for example, <em>&ldquo;Which object is entirely left of the chair and above the table?&rdquo;</em>).</p>
-          <p>Every category with a complete detected witness enters the supported set $W(I,q)$. Questions without support are dropped, and questions with multiple witnesses retain all valid categories. The Solver sees only the raw image and question, never the boxes or $W$.</p>
+          <p><strong>Stage 1 &mdash; Grounded candidates from a frozen detector.</strong> For each unlabeled photograph $I$, a frozen RT-DETRv2 detector extracts object categories and boxes. A fixed rule compiler generates spatial questions $q$ asking for an object satisfying both a horizontal and a vertical relation to one or two named anchors, collecting every witnessed category into the supported answer set $W(I,q)$. Questions without support are dropped, and multi-witness questions retain all valid answers.</p>
         </div>
 
         <div class="step-detail" data-step="2">
-          <p><strong>Solver objective: supported-set marginal likelihood.</strong> Letting $\ell_\theta(a \mid I, q)$ denote the log-probability of complete answer $a$ including its end-of-message token, the Solver maximizes total probability mass over the supported set:</p>
-          <div class="eq-box">
-            $$\mathcal{L}_S(I, q) = -s_\theta(I, q), \qquad s_\theta(I, q) = \log \sum_{a \in W(I,q)} \exp \ell_\theta(a \mid I, q)$$
-          </div>
-          <p>Any supported answer satisfies the target without picking one arbitrarily. On single-answer items (91.2% of our 851 teaching questions), this reduces identically to standard likelihood while staying exact whenever multiple witnesses exist.</p>
+          <p><strong>Stage 2 &mdash; Learned selection by the Proposer.</strong> Given only the raw image $I$ and candidate menu $M$ (strictly blind to $W$), the Proposer $\pi_\phi(q \mid I, M)$ scores each candidate by its YES-minus-NO log-odds and samples two independent training batches $B_0$ and $B_1$ across each window of four images.</p>
         </div>
 
         <div class="step-detail" data-step="3">
-          <p><strong>Paired Solver trials on separate held-out probes.</strong> In each window of four teaching images, the Proposer $\pi_\phi$ scores each candidate by its YES-minus-NO log-odds and samples two independent batches $B_0$ and $B_1$. Two Solver copies starting from identical weights, optimizer moments, and random states take two updates on $B_0$ and $B_1$, then measure probe progress across 64 held-out probe images $\mathcal{P}$:</p>
+          <p><strong>Stage 3 &mdash; Matched Solver trials on separate held-out probes.</strong> Two identical Solver copies (same weights, optimizer moments, and random state) each take two updates on $B_0$ and $B_1$, then measure probe progress across 64 held-out probe images $\mathcal{P}$:</p>
           <div class="eq-box">
             $$U_b = \frac{1}{|\mathcal{P}|} \sum_{(I, q) \in \mathcal{P}} \big[ s_{\theta_b}(I, q) - s_\theta(I, q) \big]$$
           </div>
-          <p>Because probe scoring is teacher-forced with no generation, learning the Proposer adds only ~10% wall-clock over a frozen paired control (77 s vs. 70 s per window).</p>
+          <p>Because probe scoring is teacher-forced with no decoding, learning the Proposer adds only ~10% wall-clock over a frozen paired control (77 s vs. 70 s per window).</p>
         </div>
 
         <div class="step-detail" data-step="4">
-          <p><strong>Unbiased progress credit with fair-coin commitment.</strong> Treating $\Delta = U_0 - U_1$ as a constant, the Proposer minimizes the paired log-policy loss:</p>
+          <p><strong>Stage 4 &mdash; Unbiased progress credit and fair-coin commitment.</strong> Treating $\Delta = U_0 - U_1$ as a constant, the Proposer credits $B_0$ by $+\Delta$ and $B_1$ by $-\Delta$:</p>
           <div class="eq-box">
             $$\mathcal{L}_P = -\frac{\Delta}{2} \left[ \sum_{q \in B_0} \log \pi_\phi(q \mid I_q, M_q) - \sum_{q \in B_1} \log \pi_\phi(q \mid I_q, M_q) \right]$$
           </div>
-          <p>An independent fair coin $c \sim \mathrm{Bernoulli}(\frac{1}{2})$, rather than the higher utility, picks the continuing branch $\theta \leftarrow \theta_c$, ensuring training follows the sampled policy. An invalid or unhelpful question earns credit only if it improves Solver performance on separate probe images.</p>
+          <p>An independent fair coin $c \sim \mathrm{Bernoulli}(\frac{1}{2})$, rather than the higher utility, picks the continuing Solver branch $\theta \leftarrow \theta_c$, keeping updates strictly on-policy.</p>
+        </div>
+
+        <div class="step-detail" data-step="5">
+          <p><strong>Training objectives &amp; zero-overhead inference.</strong> The Solver maximizes the total probability over the supported answer set $W(I,q)$ without picking an arbitrary single label:</p>
+          <div class="eq-box">
+            $$\mathcal{L}_{\text{solver}}(I, q) = -\log \sum_{a \in W(I,q)} p_\theta(a \mid I, q), \qquad \mathcal{R}_{\text{proposer}} = U_0 - U_1$$
+          </div>
+          <p><strong>Inference:</strong> Only the trained Solver runs at test time, answering new questions directly from the raw image with no detector, no boxes, and no extra inference cost.</p>
         </div>
       </div>
 
-      <!-- Real Teaching Window Explorer -->
-      <div class="window-box">
-        <div class="window-header">
-          <h3>Inside One Real Teaching Window (Step 1,480)</h3>
-          <div class="window-pills">
-            <span class="window-pill green">Probe Progress: U&#8320; = +0.023 &gt; U&#8321; = &minus;0.010</span>
-            <span class="window-pill">Proposer Credit: &Delta; = +0.034 toward B&#8320;</span>
-            <span class="window-pill">Fair Coin Picks: &theta;&#8321;</span>
+      <!-- Signature Interactive Instrument: Inside One Real Teaching Window (Step 1,480) -->
+      <div class="window-instrument" id="window-instrument">
+        <div class="wi-header">
+          <div>
+            <div class="wi-eyebrow">Interactive Teaching Window &middot; Step 1,480</div>
+            <h3>Inspect Real Grounded Candidates, Branches &amp; Fair-Coin Commit</h3>
+          </div>
+          <div class="wi-controls">
+            <div class="segmented" id="wi-branch-toggle" role="group" aria-label="Select sampled branch">
+              <button type="button" class="seg-btn active" data-branch="b0">Branch B&#8320; (U&#8320; = +0.023)</button>
+              <button type="button" class="seg-btn" data-branch="b1">Branch B&#8321; (U&#8321; = &minus;0.010)</button>
+            </div>
+            <label class="switch-pill" title="Toggle between what the Solver sees (raw image) and what the frozen RT-DETRv2 compiler sees (anchor &amp; witness boxes)">
+              <input type="checkbox" id="wi-show-boxes" checked />
+              <span>Detector Evidence Boxes</span>
+            </label>
           </div>
         </div>
 
-        <div class="window-grid">
-          <div class="window-card">
-            <img src="static/images/qual/window_000000226296.jpg" alt="COCO teaching window photo 1" class="zoomable" data-caption="Teaching window photo 1: B0 asks left of chair, below tv (couch); B1 asks right of chair, above couch (tv)." />
-            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of chair, below tv &rarr; <span class="ans-chip">couch</span></div>
-            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> right of chair, above couch &rarr; <span class="ans-chip">tv</span></div>
+        <div class="wi-grid">
+          <!-- Left: Real COCO Stage Canvas + Filmstrip -->
+          <div class="wi-stage-col">
+            <div class="wi-stage-frame">
+              <img id="wi-main-img" src="static/images/qual/window_000000226296.jpg" alt="COCO teaching window scene" />
+              <svg id="wi-overlay-svg" class="wi-overlay-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="wi-view-badge" id="wi-view-badge">Compiler view: RT-DETRv2 anchors &amp; witness</div>
+            </div>
+
+            <div class="wi-filmstrip" id="wi-filmstrip" role="listbox" aria-label="Select teaching window photo">
+              <button type="button" class="wi-thumb active" data-scene="0">
+                <img src="static/images/qual/window_000000226296.jpg" alt="Photo 1" />
+                <span>Photo 1 &middot; Living Room</span>
+              </button>
+              <button type="button" class="wi-thumb" data-scene="1">
+                <img src="static/images/qual/window_000000292871.jpg" alt="Photo 2" />
+                <span>Photo 2 &middot; Lounge</span>
+              </button>
+              <button type="button" class="wi-thumb" data-scene="2">
+                <img src="static/images/qual/window_000000376078.jpg" alt="Photo 3" />
+                <span>Photo 3 &middot; Desk Setup</span>
+              </button>
+              <button type="button" class="wi-thumb" data-scene="3">
+                <img src="static/images/qual/window_000000426844.jpg" alt="Photo 4" />
+                <span>Photo 4 &middot; Banquet Table</span>
+              </button>
+            </div>
           </div>
-          <div class="window-card">
-            <img src="static/images/qual/window_000000292871.jpg" alt="COCO teaching window photo 2" class="zoomable" data-caption="Teaching window photo 2: B0 asks right of tv, below tv (chair); B1 asks left of chair, below tv (couch)." />
-            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> right of tv, below tv &rarr; <span class="ans-chip">chair</span></div>
-            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> left of chair, below tv &rarr; <span class="ans-chip">couch</span></div>
-          </div>
-          <div class="window-card">
-            <img src="static/images/qual/window_000000376078.jpg" alt="COCO teaching window photo 3" class="zoomable" data-caption="Teaching window photo 3: B0 asks left of tv, below tv (keyboard); B1 asks right of keyboard, below tv (mouse)." />
-            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of tv, below tv &rarr; <span class="ans-chip">keyboard</span></div>
-            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> right of keyboard, below tv &rarr; <span class="ans-chip">mouse</span></div>
-          </div>
-          <div class="window-card">
-            <img src="static/images/qual/window_000000426844.jpg" alt="COCO teaching window photo 4" class="zoomable" data-caption="Teaching window photo 4: Both branches sample left of person, below wine glass (knife)." />
-            <div class="branch-line"><span class="branch-tag b0">B&#8320;</span> left of person, below wine glass &rarr; <span class="ans-chip">knife</span></div>
-            <div class="branch-line"><span class="branch-tag b1">B&#8321;</span> left of person, below wine glass &rarr; <span class="ans-chip">knife</span></div>
+
+          <!-- Right: Live Question / Supported Set / Probe Progress / Fair Coin -->
+          <div class="wi-panel-col">
+            <div class="wi-card">
+              <div class="wi-card-label">
+                <span id="wi-branch-pill" class="branch-tag b0">Branch B&#8320;</span>
+                <span id="wi-scene-id">Photo 1 of 4</span>
+              </div>
+              <div class="wi-question" id="wi-question">&ldquo;Which object is left of the chair and below the tv?&rdquo;</div>
+
+              <div class="wi-evidence-row">
+                <div class="wi-ev-item">
+                  <span class="ev-k">Anchors (dashed blue)</span>
+                  <span class="ev-v" id="wi-anchors">chair, tv</span>
+                </div>
+                <div class="wi-ev-item">
+                  <span class="ev-k">Supported set $W(I,q)$ (emerald)</span>
+                  <span class="ev-v ev-witness" id="wi-witness">{ couch }</span>
+                </div>
+              </div>
+              <p class="wi-solver-note" id="wi-solver-note">
+                The Solver receives only the raw image and question, never the boxes or $W(I,q)$.
+              </p>
+            </div>
+
+            <!-- Paired Probe Utility Balance -->
+            <div class="wi-card">
+              <div class="wi-card-label">
+                <span>Paired Probe Progress (64 Held-Out Images)</span>
+                <span class="delta-pos">&Delta; = +0.034 &rarr; B&#8320;</span>
+              </div>
+
+              <div class="utility-bars">
+                <div class="u-row">
+                  <span class="u-name">Branch B&#8320;</span>
+                  <div class="u-track">
+                    <div class="u-zero"></div>
+                    <div class="u-fill pos" style="left:50%;width:42%;"></div>
+                  </div>
+                  <span class="u-val delta-pos">+0.023</span>
+                </div>
+                <div class="u-row">
+                  <span class="u-name">Branch B&#8321;</span>
+                  <div class="u-track">
+                    <div class="u-zero"></div>
+                    <div class="u-fill neg" style="left:32%;width:18%;"></div>
+                  </div>
+                  <span class="u-val delta-neg">&minus;0.010</span>
+                </div>
+              </div>
+              <p class="wi-mini-caption">
+                Branch $B_0$ improves Solver likelihood on separate probe images, so the Proposer gets positive credit toward $B_0$'s choices.
+              </p>
+            </div>
+
+            <!-- Interactive Fair Coin Commit -->
+            <div class="wi-card wi-coin-card">
+              <div class="wi-coin-top">
+                <div>
+                  <div class="wi-card-label" style="margin-bottom:2px;">Unbiased Branch Commit &middot; Fair Coin</div>
+                  <div class="wi-coin-result" id="wi-coin-result">Actual Step 1,480 commit: <strong>&theta;&#8321;</strong> (even though U&#8320; &gt; U&#8321;)</div>
+                </div>
+                <button type="button" class="coin-btn" id="wi-coin-btn">
+                  <span class="coin-disc" id="wi-coin-disc">c</span>
+                  <span>Flip Coin</span>
+                </button>
+              </div>
+              <p class="wi-mini-caption" style="margin-top:8px;">
+                Picking the continuing Solver branch by $c \sim \mathrm{Bernoulli}(\frac{1}{2})$ instead of $\arg\max_b U_b$ keeps Solver training strictly on-policy and avoids selection bias.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======================== Section 3: Main Results ======================== -->
+  <!-- ======================== Section 04: Main Results ======================== -->
   <section id="results" class="section">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">Empirical Evaluation</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">04</span> Empirical Evaluation</div>
         <h2>Main Results &amp; Cross-Family Generalization</h2>
-        <p>Consistent improvements across eleven multimodal benchmarks and six distinct vision-language model families, all evaluated with deterministic parsers and no external answer judge.</p>
+        <p>Consistent improvements across eleven multimodal benchmarks and six vision-language model families, all evaluated with deterministic parsers and no external answer judge.</p>
       </div>
 
-      <!-- Table 1: Qwen Family -->
+      <!-- Visual Dumbbell Delta Summary (S2-JEPA style) -->
+      <div class="panel-card dumbbell-card">
+        <div class="sub-selector">
+          <div>
+            <h4>Per-Benchmark Gain Over Base (11 Benchmarks)</h4>
+            <p class="dumbbell-sub" id="dumbbell-summary">Qwen3.5-9B improves from <strong>75.58% &rarr; 78.61% (+3.03 avg)</strong>, led by spatial &amp; general reasoning benchmarks while out-of-grammar ChartQA shifts +0.40.</p>
+          </div>
+          <div class="pill-group" id="dumbbell-pills">
+            <button type="button" class="pill-btn active" data-backbone="qwen35">Qwen3.5-9B (+3.03)</button>
+            <button type="button" class="pill-btn" data-backbone="qwen3">Qwen3-VL-8B (+2.60)</button>
+            <button type="button" class="pill-btn" data-backbone="qwen25">Qwen2.5-VL-7B (+2.88)</button>
+          </div>
+        </div>
+
+        <div class="dumbbell-legend">
+          <span><i class="leg-dot base"></i> Base model</span>
+          <span><i class="leg-dot ours"></i> Grounded Curriculum (Ours)</span>
+        </div>
+
+        <div class="dumbbell-list" id="dumbbell-list"></div>
+      </div>
+
+      <!-- Table 1: Qwen Family (LaTeX booktabs style) -->
       <div class="results-block">
         <h3 class="results-table-title">Table 1: Qwen Family Across 11 Benchmarks</h3>
         <div class="table-wrap">
@@ -584,16 +837,16 @@
     </div>
   </section>
 
-  <!-- ======================== Section 4: Ablations & Analysis ======================== -->
+  <!-- ======================== Section 05: Ablations & Training Replay ======================== -->
   <section id="ablations" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">Ablation &amp; Mechanism Analysis</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">05</span> Ablation &amp; Mechanism Analysis</div>
         <h2>What Drives the Gains?</h2>
         <p>Detector-supported targets deliver most of the gain by breaking unanimous base-model errors, while paired-progress credit adds a consistent secondary boost that scales with menu size and survives compute-matched and fresh-probe controls.</p>
       </div>
 
-      <!-- Interactive Training Dynamics Curve -->
+      <!-- Training Dynamics Figure (Paper Serif Style) -->
       <div class="panel-card dynamics-card">
         <h3 style="margin:0 0 12px;font-size:1.02rem;font-weight:700;text-align:center;">In-Domain Learning Curves Over 8,000 Solver Updates (Qwen3.5-9B, 3 Seeds)</h3>
         <div class="chart-wrap">
@@ -604,12 +857,12 @@
 
       <!-- Interactive Control Switcher -->
       <div data-tab-group>
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="ablation-grid">Target vs. Credit (Table 3)</button>
+        <div class="tabs tabs-tight">
+          <button class="tab-btn active" data-tab="ablation-grid">Target vs. Credit</button>
           <button class="tab-btn" data-tab="two-teachers">Unanimous Error Correction</button>
           <button class="tab-btn" data-tab="menu-size">Menu Size Scaling</button>
           <button class="tab-btn" data-tab="compute-match">Equal Wall-Clock</button>
-          <button class="tab-btn" data-tab="fresh-probes">Fresh Probes &amp; Selections</button>
+          <button class="tab-btn" data-tab="fresh-probes">Fresh Probes</button>
         </div>
 
         <!-- Control 1: Table 3 -->
@@ -808,11 +1061,11 @@
     </div>
   </section>
 
-  <!-- ======================== Section 5: Qualitative Gallery ======================== -->
+  <!-- ======================== Section 06: Qualitative Gallery ======================== -->
   <section id="qualitative" class="section">
     <div class="container">
       <div class="section-header">
-        <div class="section-eyebrow">Qualitative Showcase</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">06</span> Qualitative Showcase</div>
         <h2>Before &amp; After Grounded Training</h2>
         <p>Representative Qwen3.5-9B predictions across CV-Bench, MMStar, AI2D, and ChartQA (after 5,000 updates, consistent across all six trained runs), including unchanged out-of-grammar and failure cases.</p>
       </div>
@@ -995,11 +1248,11 @@
     </div>
   </section>
 
-  <!-- ======================== Section 6: BibTeX ======================== -->
+  <!-- ======================== Section 07: BibTeX ======================== -->
   <section id="bibtex" class="section section-alt">
     <div class="container-narrow">
       <div class="section-header">
-        <div class="section-eyebrow">Citation</div>
+        <div class="section-eyebrow"><span class="eyebrow-num">07</span> Citation</div>
         <h2>BibTeX</h2>
         <p>If you find our analysis or grounded learning curriculum useful in your research, please consider citing our work.</p>
       </div>
@@ -1024,8 +1277,17 @@
 
   <!-- ======================== Footer ======================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container footer-inner">
       <p><strong>What to Trust, What to Learn</strong> &middot; ICLR 2027</p>
+      <div class="footer-links">
+        <a href="https://arxiv.org/abs/2612.29446" target="_blank" rel="noopener">arXiv</a>
+        <span>&middot;</span>
+        <a href="https://github.com/mbzuai-oryx/Grounded-Self-Evolving-Curriculum" target="_blank" rel="noopener">GitHub</a>
+        <span>&middot;</span>
+        <a href="https://huggingface.co/Ritesh-hf/Grounded-Self-Evolving-Curriculum" target="_blank" rel="noopener">Hugging Face</a>
+        <span>&middot;</span>
+        <a href="mailto:Ritesh.Thawkar@mbzuai.ac.ae">Contact</a>
+      </div>
     </div>
   </footer>
 
